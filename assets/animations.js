@@ -48,7 +48,7 @@
   var phrases = [
     'Étudiant en BTS SIO',
     'Passionné de cybersécurité',
-    'En stage chez Hitachi Rail GTS',
+    'Stage réalisé chez Hitachi Rail',
     'Option SISR'
   ];
 

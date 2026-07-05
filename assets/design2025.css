@@ -1042,6 +1042,8 @@ body:not(.dark-theme) .home__title .grad-text {
   animation: hl-pulse 2s ease-in-out infinite;
 }
 @keyframes hl-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.hl-card__badge--done { color: #6ee7b7; border-color: rgba(16,185,129,.32); background: rgba(16,185,129,.08); }
+.hl-card__badge--done i { font-size: 12px; }
 
 .hl-card__body { flex: 1; }
 .hl-card__num {
@@ -2102,6 +2104,7 @@ body:not(.dark-theme) .home__title .grad-text {
   box-shadow: 0 0 12px #4ade80;
   animation: pulse-dot-green 2s ease-in-out infinite;
 }
+.stage1__status--done i { font-size: 14px; }
 .stage1__year {
   margin-left: auto;
   font-size: 12px;
