@@ -258,11 +258,21 @@
 
     stage.classList.add('is-moving');
     var keyframes = frames();
+    var waves = [];
     tiles.forEach(function (tile, i) {
       var anim = tile.animate(keyframes, { duration: DURATION, iterations: Infinity, easing: 'linear' });
       anim.currentTime = i * DURATION / tiles.length;
       anim.pause();
       anims.push(anim);
+
+      /* Apparition en vague à la première entrée à l'écran (propriétés opacity
+         et scale, qui se composent avec le déplacement le long du câble). */
+      var wave = tile.animate(
+        [{ opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1 }],
+        { duration: 500, delay: i * 70, easing: EASE, fill: 'backwards' }
+      );
+      wave.pause();
+      waves.push(wave);
     });
 
     var resizeId = null;
@@ -276,8 +286,10 @@
 
     whenVisible(el, function () {
       anims.forEach(function (anim) { anim.play(); });
+      waves.forEach(function (wave) { if (wave.playState !== 'finished') wave.play(); });
     }, function () {
       anims.forEach(function (anim) { anim.pause(); });
+      waves.forEach(function (wave) { if (wave.playState === 'running') wave.pause(); });
     });
   })();
 

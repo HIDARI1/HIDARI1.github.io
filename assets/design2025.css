@@ -38,6 +38,7 @@
   --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", system-ui, sans-serif;
 
   --ease: cubic-bezier(.22,1,.36,1);
+  --glare: rgba(255,255,255,.07);
   --max-w: 1200px;
   --gutter: 32px;
 }
@@ -136,7 +137,7 @@ input, textarea { font: inherit; color: inherit; }
   z-index: 1300;
   width: 100%;
   height: 2px;
-  background: var(--fg);
+  background: var(--accent);
   pointer-events: none;
   transform: scaleX(0);
   transform-origin: left;
@@ -290,7 +291,7 @@ input, textarea { font: inherit; color: inherit; }
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: transform 200ms var(--ease);
+  transition: transform 200ms var(--ease), translate 300ms var(--ease);
 }
 
 .btn { min-height: 46px; padding: 0 20px; font-size: 14.5px; }
@@ -581,6 +582,28 @@ input, textarea { font: inherit; color: inherit; }
 .nav__link.active-link { color: var(--accent); }
 .nav__link.active-link::after { transform: scaleX(1); }
 
+/* Trait unique qui glisse d'un lien actif à l'autre (posé par effects.js, desktop) */
+.nav { position: relative; }
+.nav__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 1px;
+  pointer-events: none;
+  background: var(--accent);
+  transform-origin: left;
+  opacity: 0;
+  transition: transform 450ms var(--ease), opacity 250ms var(--ease);
+}
+.nav__indicator.is-visible { opacity: 1; }
+@media (min-width: 1025px) {
+  .nav.has-indicator .nav__link::after { display: none; }
+}
+@media (max-width: 1024px) {
+  .nav__indicator { display: none; }
+}
+
 .nav__icon { display: none; }
 .nav__btns { display: flex; align-items: center; }
 .nav__toggle,
@@ -785,7 +808,6 @@ input, textarea { font: inherit; color: inherit; }
   margin-top: 72px;
   padding: 22px 0;
   overflow: hidden;
-  border-block: 1px solid var(--line);
 }
 .marquee__track {
   display: flex;
@@ -896,6 +918,7 @@ input, textarea { font: inherit; color: inherit; }
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
 }
 .hl-card__num-suffix { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .hl-card__eyebrow { font-size: 13px; color: var(--muted); }
@@ -1182,7 +1205,9 @@ input, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+  transition: scale 300ms var(--ease);
 }
+.stack__tile:hover { scale: 1.1; }
 .stack.is-moving { display: block; padding: 0; }
 .stack.is-moving .stack__cable { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .stack.is-moving .stack__tile { position: absolute; top: 0; left: 0; }
@@ -1422,7 +1447,7 @@ input, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
-  transform: translateY(8px);
+  transform: scale(.96);
   transition: transform 250ms var(--ease);
 }
 .services__modal.active-modal .services__modal-content { transform: none; }
@@ -1573,6 +1598,8 @@ input, textarea { font: inherit; color: inherit; }
   margin-bottom: 28px;
 }
 .portfolio-card {
+  position: relative;
+  overflow: hidden;
   padding: 24px;
   background: var(--bg);
   border: 1px solid var(--line);
@@ -1643,6 +1670,7 @@ input, textarea { font: inherit; color: inherit; }
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
 }
 .bts-intro__highlight-label { font-size: 13px; line-height: 1.5; color: var(--muted); }
 .bts-intro__desc { max-width: 760px; margin-bottom: 32px; font-size: 15.5px; line-height: 1.75; }
@@ -1695,7 +1723,7 @@ input, textarea { font: inherit; color: inherit; }
 .stage-wrap { display: grid; gap: 16px; }
 .stage1 { overflow: hidden; }
 
-.stage1__head { padding: 32px 36px 26px; border-bottom: 1px solid var(--line); }
+.stage1__head { padding: 32px 36px 26px; }
 .stage1__head-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 24px; }
 .stage1__badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
 .stage1__status {
@@ -1985,7 +2013,7 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
 .contact__status--error { border-color: var(--line-hover); }
 
 /* ── 16. FOOTER ──────────────────────────────────────────── */
-.footer { margin-top: 64px; border-top: 1px solid var(--line); }
+.footer { margin-top: 64px; }
 .footer__bg { padding: 48px 0 32px; }
 .footer__container.grid {
   display: flex;
@@ -2042,7 +2070,7 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
 .certif-modal__content,
 .certification-lightbox__content {
   position: relative;
-  transform: translateY(8px);
+  transform: scale(.96);
   transition: transform 250ms var(--ease);
 }
 .cv-lightbox--open .cv-lightbox__content,
@@ -2185,7 +2213,8 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
 .reveal.revealed { opacity: 1; transform: none; }
 
 /* Les états de départ ci-dessous ne s'appliquent qu'avec la classe .anim,
-   posée par effects.js hors mouvement réduit : sans JS, tout reste visible. */
+   posée par effects.js : sans JS, tout reste visible. En mouvement réduit,
+   la section 20 ramène tout à un simple fondu. */
 
 /* Titres : chaque mot monte derrière un masque */
 .split .word {
@@ -2202,21 +2231,80 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
 .anim .home__title .grad-text .word__inner { transition-delay: calc(var(--i, 0) * 60ms + 180ms); }
 .anim .split.revealed .word__inner { transform: none; }
 
-/* En-têtes de section : le trait se trace de gauche à droite, le texte apparaît en fondu */
-.anim .section__label,
-.anim .section__subtitle {
+/* Mot clé des titres de section : fondu vers la couleur d'accent après la montée */
+.word__inner.is-key { position: relative; }
+.key-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  color: var(--accent);
+  opacity: 0;
+  user-select: none;
+}
+.key-base,
+.key-accent { transition: opacity 500ms var(--ease) calc(var(--i, 0) * 60ms + 450ms); }
+.split.revealed .key-accent { opacity: 1; }
+.split.revealed .key-base { opacity: 0; }
+
+/* Libellés de section : le trait se trace de gauche à droite, le texte apparaît en fondu */
+.anim .section__label {
   opacity: 0;
   transition: opacity 600ms var(--ease);
 }
-.anim .section__subtitle { transition-delay: 150ms; }
 .anim .section__label::before {
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 700ms var(--ease) 100ms;
 }
-.anim .section__label.revealed,
-.anim .section__subtitle.revealed { opacity: 1; }
+.anim .section__label.revealed { opacity: 1; }
 .anim .section__label.revealed::before { transform: none; }
+
+/* Paragraphes : le bloc monte, les lignes apparaissent l'une après l'autre */
+.anim .lines {
+  transform: translateY(14px);
+  transition: transform 700ms var(--ease);
+}
+.anim .lines .lw {
+  opacity: 0;
+  transition: opacity 500ms var(--ease);
+  transition-delay: calc(var(--l, 0) * 80ms);
+}
+.anim .lines.revealed { transform: none; }
+.anim .lines.revealed .lw { opacity: 1; }
+
+/* Séparateurs : la ligne se dessine de gauche à droite */
+.footer,
+.marquee,
+.stage1__head { position: relative; }
+.footer::before,
+.marquee::before,
+.marquee::after,
+.stage1__head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+.footer::before,
+.marquee::before { top: 0; }
+.marquee::after,
+.stage1__head::after { bottom: 0; }
+.anim .footer::before,
+.anim .marquee::before,
+.anim .marquee::after,
+.anim .stage1__head::after {
+  transform: scaleX(0);
+  transition: transform 900ms var(--ease);
+}
+.anim .marquee::after { transition-delay: 150ms; }
+.anim .footer.revealed::before,
+.anim .marquee.revealed::before,
+.anim .marquee.revealed::after,
+.anim .stage1__head.revealed::after { transform: none; }
 
 /* Frise du parcours : la ligne se trace de haut en bas */
 .anim .qualification__content::before {
@@ -2237,24 +2325,48 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   from { opacity: 0; transform: translateY(12px); }
 }
 
-/* Accueil : apparition en fondu au chargement */
+/* Accueil : le titre monte mot par mot, puis le reste arrive en cascade */
 .anim .home__social,
 .anim .home__eyebrow,
 .anim .home__subtitle,
 .anim .home__description,
 .anim .home__actions,
 .anim .home__scroll,
-.anim .home__stats,
+.anim .home__stats { animation: rise 700ms var(--ease) backwards; }
 .anim .marquee { animation: fade-in 700ms var(--ease) backwards; }
 .anim .home__social { animation-delay: 50ms; }
 .anim .home__eyebrow { animation-delay: 100ms; }
-.anim .home__subtitle { animation-delay: 380ms; }
-.anim .home__description { animation-delay: 460ms; }
-.anim .home__actions { animation-delay: 540ms; }
-.anim .home__scroll { animation-delay: 620ms; }
+.anim .home__subtitle { animation-delay: 420ms; }
+.anim .home__description { animation-delay: 500ms; }
+.anim .home__actions { animation-delay: 580ms; }
+.anim .home__scroll { animation-delay: 660ms; }
 .anim .home__stats,
-.anim .marquee { animation-delay: 700ms; }
+.anim .marquee { animation-delay: 740ms; }
 @keyframes fade-in { from { opacity: 0; } }
+
+/* Inclinaison 3D et reflet sous le curseur (cartes projet et Domaines, souris uniquement) */
+.tilt { transition: transform 450ms var(--ease); }
+.tilt.is-tilting { transition: transform 150ms var(--ease); }
+.tilt::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glare) 0%, transparent 70%);
+  opacity: 0;
+  transform: translate(var(--gx, 50%), var(--gy, 50%));
+  transition: opacity 300ms var(--ease);
+}
+.tilt.is-tilting::after { opacity: 1; }
+
+/* Boucles décoratives en pause hors écran */
+.is-offscreen,
+.is-offscreen * { animation-play-state: paused !important; }
 
 /* ── 19. RESPONSIVE ──────────────────────────────────────── */
 @media (max-width: 1024px) {
@@ -2395,16 +2507,21 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
 }
 
 /* ── 20. MOUVEMENT RÉDUIT ────────────────────────────────── */
+/* Simple fondu partout : seules l'opacité (et la visibilité des fenêtres) sont
+   encore animées, les déplacements deviennent instantanés, les boucles s'arrêtent. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
+  *::after { transition-property: opacity, visibility !important; }
+  @keyframes rise { from { opacity: 0; } }
   .marquee__track,
-  .typing-cursor { animation: none; }
-  .reveal { opacity: 1; transform: none; }
+  .typing-cursor,
+  .ctr__dot::before,
+  .deploy__dot { animation: none !important; }
+  .reveal,
+  .anim .split .word__inner,
+  .anim .lines { transform: none; }
+  .anim .split .word__inner { opacity: 0; }
+  .anim .split.revealed .word__inner { opacity: 1; }
   .fw__static { display: block; }
 }
