@@ -32,8 +32,8 @@
   function updateProgress() {
     var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
     var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    bar.style.width = progress + '%';
+    var progress = docHeight > 0 ? scrollTop / docHeight : 0;
+    bar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
   }
 
   window.addEventListener('scroll', updateProgress, { passive: true });

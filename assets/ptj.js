@@ -58,14 +58,20 @@ navLink.forEach((n) => n.addEventListener("click", closeMenu));
   });
 })();
 
-/*==================== AUTO-HIDE HEADER ON MOBILE SCROLL ====================*/
+/*==================== AUTO-HIDE HEADER ON SCROLL ====================*/
+/* Masquée en descendant, de retour dès qu'on remonte (toutes tailles d'écran). */
 (function () {
   var lastScroll = 0;
   var scrollThreshold = 60;
-  var isMobile = function () { return window.innerWidth < 768; };
+
+  if (!header) return;
+
+  // Navigation au clavier : la barre réapparaît dès qu'un de ses liens reçoit le focus.
+  header.addEventListener("focusin", function () {
+    header.classList.remove("header--hidden");
+  });
 
   window.addEventListener("scroll", function () {
-    if (!isMobile() || !header) return;
     if (navMenu && navMenu.classList.contains("show-menu")) return;
 
     var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
@@ -83,12 +89,6 @@ navLink.forEach((n) => n.addEventListener("click", closeMenu));
 
     lastScroll = currentScroll;
   }, { passive: true });
-
-  window.addEventListener("resize", function () {
-    if (!isMobile() && header) {
-      header.classList.remove("header--hidden");
-    }
-  });
 })();
 
 /*======================= ACCORD SKILLS ======================*/

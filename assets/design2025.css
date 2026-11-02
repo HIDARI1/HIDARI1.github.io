@@ -134,10 +134,12 @@ input, textarea { font: inherit; color: inherit; }
   top: 0;
   left: 0;
   z-index: 1300;
-  width: 0;
+  width: 100%;
   height: 2px;
   background: var(--fg);
   pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
 /* ── 3. LAYOUT ───────────────────────────────────────────── */
@@ -288,11 +290,7 @@ input, textarea { font: inherit; color: inherit; }
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition:
-    transform 200ms var(--ease),
-    box-shadow 200ms var(--ease),
-    border-color 200ms var(--ease),
-    background-color 200ms var(--ease);
+  transition: transform 200ms var(--ease);
 }
 
 .btn { min-height: 46px; padding: 0 20px; font-size: 14.5px; }
@@ -435,9 +433,6 @@ input, textarea { font: inherit; color: inherit; }
   cursor: pointer;
   transition:
     transform 200ms var(--ease),
-    box-shadow 200ms var(--ease),
-    border-color 200ms var(--ease),
-    background-color 200ms var(--ease),
     opacity 250ms var(--ease);
 }
 .nav__close:hover,
@@ -473,7 +468,6 @@ input, textarea { font: inherit; color: inherit; }
   color: var(--muted);
   border: 1px solid transparent;
   border-radius: var(--radius-md);
-  transition: color 200ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease);
 }
 .tab-btn:hover,
 .portfolio-hub__tab:hover,
@@ -533,7 +527,6 @@ input, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow 250ms var(--ease), border-color 250ms var(--ease);
 }
 .header.scrolled .nav,
 .header.scroll-header .nav {
@@ -571,7 +564,6 @@ input, textarea { font: inherit; color: inherit; }
   white-space: nowrap;
   color: var(--muted);
   border-radius: var(--radius-md);
-  transition: color 200ms var(--ease), background-color 200ms var(--ease);
 }
 .nav__link::after {
   content: "";
@@ -605,7 +597,6 @@ input, textarea { font: inherit; color: inherit; }
     color: var(--fg);
     border-radius: var(--radius-md);
     cursor: pointer;
-    transition: background-color 200ms var(--ease);
   }
   .nav__toggle:hover { background: var(--surface-hover); }
 
@@ -761,7 +752,6 @@ input, textarea { font: inherit; color: inherit; }
   font-size: 13px;
   font-weight: 500;
   color: var(--muted);
-  transition: color 200ms var(--ease);
 }
 .home__scroll-mouse { font-size: 1.1rem; }
 .home__scroll-arrow { transition: transform 200ms var(--ease); }
@@ -848,7 +838,6 @@ input, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: border-color 250ms var(--ease), box-shadow 250ms var(--ease);
 }
 .about-card { padding: 26px 24px; }
 .about-card__head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
@@ -974,7 +963,6 @@ input, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
-  transition: border-color 250ms var(--ease), box-shadow 250ms var(--ease);
 }
 .domain-card:hover { border-color: var(--line-hover); box-shadow: var(--shadow-md); }
 .domain-card__head { display: flex; flex-direction: column; gap: 6px; padding: 24px 24px 0; }
@@ -1305,7 +1293,6 @@ input, textarea { font: inherit; color: inherit; }
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
 }
 .skill-tab-card:hover { background: var(--surface-hover); border-color: var(--line-hover); }
 .skill-tab-card i {
@@ -1475,7 +1462,6 @@ input, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: border-color 250ms var(--ease), box-shadow 250ms var(--ease);
 }
 .certif-card:hover { border-color: var(--line-hover); box-shadow: var(--shadow-md); }
 
@@ -1521,7 +1507,6 @@ input, textarea { font: inherit; color: inherit; }
 /* ── 11. PROJETS ─────────────────────────────────────────── */
 .portfolio-hub {
   overflow: hidden;
-  transition: border-color 250ms var(--ease), box-shadow 250ms var(--ease);
 }
 .portfolio-hub:hover { border-color: var(--line-hover); box-shadow: var(--shadow-md); }
 .portfolio-hub__tabs { padding: 14px 20px; }
@@ -1805,7 +1790,6 @@ input, textarea { font: inherit; color: inherit; }
   flex-direction: column;
   gap: 12px;
   padding: 22px;
-  transition: border-color 250ms var(--ease), background-color 250ms var(--ease);
 }
 .stage-deliv-card:hover { background: var(--surface-hover); border-color: var(--line-hover); }
 .stage-deliv-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1843,7 +1827,6 @@ input, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  transition: color 200ms var(--ease), border-color 200ms var(--ease);
 }
 .veille-nav__link:hover { color: var(--fg); border-color: var(--line-hover); }
 
@@ -1881,7 +1864,7 @@ input, textarea { font: inherit; color: inherit; }
   flex-direction: column;
   gap: 8px;
   padding: 20px;
-  transition: transform 200ms var(--ease), border-color 200ms var(--ease), background-color 200ms var(--ease);
+  transition: transform 200ms var(--ease);
 }
 .veille-tool:hover { transform: translateY(-1px); background: var(--surface-hover); border-color: var(--line-hover); }
 .veille-tool i { font-size: 1.3rem; color: var(--fg); }
@@ -1904,7 +1887,6 @@ input, textarea { font: inherit; color: inherit; }
   flex-direction: column;
   gap: 10px;
   padding: 24px;
-  transition: border-color 250ms var(--ease);
 }
 .veille-card:hover { border-color: var(--accent); }
 .veille-card-source { font-size: 12.5px; color: var(--muted); }
@@ -1986,7 +1968,6 @@ input, textarea { font: inherit; color: inherit; }
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  transition: border-color 200ms var(--ease);
 }
 .contact__input:hover,
 .contact__input:focus { border-color: var(--line-hover); }
@@ -2022,7 +2003,6 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   min-height: 44px;
   font-size: 14px;
   color: var(--muted);
-  transition: color 200ms var(--ease);
 }
 .footer__link:hover { color: var(--fg); }
 .footer__copy { padding-inline: var(--gutter); font-size: 12.5px; text-align: center; }
@@ -2177,9 +2157,7 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   transition:
     opacity 250ms var(--ease),
     transform 250ms var(--ease),
-    visibility 0s linear 250ms,
-    box-shadow 200ms var(--ease),
-    border-color 200ms var(--ease);
+    visibility 0s linear 250ms;
 }
 .scrollup.show-scroll {
   opacity: 1;
@@ -2188,9 +2166,7 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   transition:
     opacity 250ms var(--ease),
     transform 250ms var(--ease),
-    visibility 0s,
-    box-shadow 200ms var(--ease),
-    border-color 200ms var(--ease);
+    visibility 0s;
 }
 .scrollup.show-scroll:hover {
   transform: translateY(-1px);
@@ -2207,6 +2183,78 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   transition: opacity 600ms var(--ease), transform 600ms var(--ease);
 }
 .reveal.revealed { opacity: 1; transform: none; }
+
+/* Les états de départ ci-dessous ne s'appliquent qu'avec la classe .anim,
+   posée par effects.js hors mouvement réduit : sans JS, tout reste visible. */
+
+/* Titres : chaque mot monte derrière un masque */
+.split .word {
+  overflow: hidden;
+  vertical-align: top;
+  padding: .08em 0 .14em;
+  margin: -.08em 0 -.14em;
+}
+.anim .split .word__inner {
+  transform: translateY(135%);
+  transition: transform 700ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.anim .home__title .grad-text .word__inner { transition-delay: calc(var(--i, 0) * 60ms + 180ms); }
+.anim .split.revealed .word__inner { transform: none; }
+
+/* En-têtes de section : le trait se trace de gauche à droite, le texte apparaît en fondu */
+.anim .section__label,
+.anim .section__subtitle {
+  opacity: 0;
+  transition: opacity 600ms var(--ease);
+}
+.anim .section__subtitle { transition-delay: 150ms; }
+.anim .section__label::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms var(--ease) 100ms;
+}
+.anim .section__label.revealed,
+.anim .section__subtitle.revealed { opacity: 1; }
+.anim .section__label.revealed::before { transform: none; }
+
+/* Frise du parcours : la ligne se trace de haut en bas */
+.anim .qualification__content::before {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 900ms var(--ease) 150ms;
+}
+.anim .qualification__sections.revealed .qualification__content::before { transform: none; }
+
+/* Cartes en cascade (60-80 ms d'écart). Animation sans « fill » final :
+   une fois jouée, la carte retrouve ses propres états de survol. */
+.anim .reveal:not(.revealed) .cascade { opacity: 0; }
+.anim .reveal.revealed .cascade {
+  animation: rise 600ms var(--ease) backwards;
+  animation-delay: calc(var(--stagger, 0) * 70ms);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Accueil : apparition en fondu au chargement */
+.anim .home__social,
+.anim .home__eyebrow,
+.anim .home__subtitle,
+.anim .home__description,
+.anim .home__actions,
+.anim .home__scroll,
+.anim .home__stats,
+.anim .marquee { animation: fade-in 700ms var(--ease) backwards; }
+.anim .home__social { animation-delay: 50ms; }
+.anim .home__eyebrow { animation-delay: 100ms; }
+.anim .home__subtitle { animation-delay: 380ms; }
+.anim .home__description { animation-delay: 460ms; }
+.anim .home__actions { animation-delay: 540ms; }
+.anim .home__scroll { animation-delay: 620ms; }
+.anim .home__stats,
+.anim .marquee { animation-delay: 700ms; }
+@keyframes fade-in { from { opacity: 0; } }
 
 /* ── 19. RESPONSIVE ──────────────────────────────────────── */
 @media (max-width: 1024px) {
