@@ -112,8 +112,8 @@
      reçoit l'indice de sa ligne pour un fondu ligne après ligne. */
   (function initLines() {
     var nodes = document.querySelectorAll(
-      '.section__subtitle, .about-intro__text, .bts-intro__desc, .bts-tabs__description, ' +
-      '.panel-body > p, .stage-panel__lead p, .stage-panel__intro, .veille-block__body > p'
+      '.section__subtitle, .section-lead, .about-intro__text, .bts-intro__desc, .bts-tabs__description, ' +
+      '.panel-body > p, .stage-panel__lead p, .stage-panel__intro, .veille-block__body > p, .veille-intro__text > p'
     );
     if (!nodes.length) return;
     var MAX_LINE = 6;
@@ -364,7 +364,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
     });
-    document.querySelectorAll('.marquee, .home__subtitle, .domain-card').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.marquee, .home__subtitle, .domain-card, .availability').forEach(function (el) { io.observe(el); });
   })();
 
 })();
