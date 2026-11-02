@@ -780,6 +780,8 @@
             <button type="button" class="portfolio-hub__tab portfolio-hub__tab--active" data-mission="1" aria-selected="true">Mission 1</button>
             <button type="button" class="portfolio-hub__tab" data-mission="2" aria-selected="false">Mission 2</button>
             <button type="button" class="portfolio-hub__tab" data-mission="3" aria-selected="false">Mission 3</button>
+            <button type="button" class="portfolio-hub__tab" data-mission="4" aria-selected="false">NetScope</button>
+            <button type="button" class="portfolio-hub__tab" data-mission="5" aria-selected="false">OPTI'MISTES</button>
           </nav>
 
           <!-- Mission 1 -->
@@ -911,6 +913,93 @@
             <div class="portfolio-mission__docs">
               <a href="assets/docs/ex-Mission3.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Énoncé <i class="uil uil-file-alt button__icon" aria-hidden="true"></i></a>
               <a href="assets/docs/cr-Mission3.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- NetScope -->
+          <article class="portfolio-mission" data-mission-panel="4" hidden>
+            <div class="portfolio-mission__hero">
+              <div class="portfolio-mission__intro">
+                <img src="assets/img/netscope.png" alt="NetScope — supervision et analyse réseau défensive pour Windows" class="portfolio__img" loading="lazy" />
+                <span class="portfolio-mission__label">Projet personnel · NetScope</span>
+                <h3 class="portfolio-mission__title">Supervision et analyse réseau défensive</h3>
+                <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 2026</p>
+                <div class="portfolio-mission__status">
+                  <span class="portfolio-status portfolio-status--wip">En développement</span>
+                  <span class="portfolio-status"><i class="uil uil-lock-alt" aria-hidden="true"></i> Code privé</span>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-mission__grid">
+              <section class="portfolio-card">
+                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                <p>Projet personnel mené en <strong>autonomie</strong> : une application Windows dotée d'une <strong>interface web locale</strong>, alimentée en direct par <strong>WebSocket</strong>. L'outil est strictement défensif et analytique : je l'utilise dans mon homelab et pour mes CTF.</p>
+              </section>
+              <section class="portfolio-card">
+                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                <ul class="portfolio-chips">
+                  <li>Cartographier le réseau local</li>
+                  <li>Analyser le trafic en temps réel</li>
+                  <li>Détecter les activités suspectes côté défense</li>
+                </ul>
+              </section>
+              <section class="portfolio-card portfolio-card--highlight">
+                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                <ul class="portfolio-done">
+                  <li>Cartographie automatique des hôtes et des services</li>
+                  <li>Flux de trafic en temps réel via WebSocket</li>
+                  <li>Module de détection d'intrusion et de brute-force (défensif)</li>
+                </ul>
+              </section>
+              <section class="portfolio-card">
+                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                <div class="portfolio-tech">
+                  <span>Python</span><span>FastAPI</span><span>WebSocket</span><span>React</span><span>Nmap</span><span>tshark</span>
+                </div>
+              </section>
+            </div>
+          </article>
+
+          <!-- OPTI'MISTES -->
+          <article class="portfolio-mission" data-mission-panel="5" hidden>
+            <div class="portfolio-mission__hero">
+              <div class="portfolio-mission__intro">
+                <img src="assets/img/optimistes.png" alt="OPTI'MISTES — étude d'infrastructure réseau pour un bâtiment de quatre niveaux" class="portfolio__img" loading="lazy" />
+                <span class="portfolio-mission__label">Projet de formation · OPTI'MISTES</span>
+                <h3 class="portfolio-mission__title">Étude d'infrastructure réseau</h3>
+                <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 2026</p>
+                <div class="portfolio-mission__status">
+                  <span class="portfolio-status"><i class="uil uil-graduation-cap" aria-hidden="true"></i> Projet de formation</span>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-mission__grid">
+              <section class="portfolio-card">
+                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                <p>Étude réalisée en formation pour un <strong>client fictif</strong> : l'infrastructure réseau d'un <strong>bâtiment de quatre niveaux</strong> (sous-sol, rez-de-chaussée, premier et deuxième étage), du plan de câblage jusqu'à la segmentation.</p>
+              </section>
+              <section class="portfolio-card">
+                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                <ul class="portfolio-chips">
+                  <li>Concevoir le plan de câblage</li>
+                  <li>Choisir et chiffrer les équipements</li>
+                  <li>Segmenter et adresser le réseau</li>
+                </ul>
+              </section>
+              <section class="portfolio-card portfolio-card--highlight">
+                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                <ul class="portfolio-done">
+                  <li>Proposition chiffrée complète</li>
+                  <li>Architecture pensée niveau par niveau</li>
+                  <li>Phase 2 : VLAN, adressage, serveurs et téléphonie IP</li>
+                </ul>
+              </section>
+              <section class="portfolio-card">
+                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                <div class="portfolio-tech">
+                  <span>Cisco Catalyst</span><span>Stormshield</span><span>VLAN</span><span>Adressage IP</span>
+                </div>
+              </section>
             </div>
           </article>
 
