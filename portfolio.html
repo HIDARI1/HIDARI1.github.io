@@ -87,6 +87,11 @@
               </a>
             </li>
             <li class="nav__item">
+              <a href="portfolio.html#domaines" class="nav__link">
+                <i class="uil uil-layer-group nav__icon" aria-hidden="true"></i>Domaines
+              </a>
+            </li>
+            <li class="nav__item">
               <a href="portfolio.html#portfolio" class="nav__link">
                 <i class="uil uil-scenery nav__icon" aria-hidden="true"></i>Projets
               </a>
@@ -334,6 +339,164 @@
               </article>
 
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!--================== Section Domaines ==================-->
+      <section class="domains section" id="domaines">
+        <div class="container">
+          <span class="section__label">Domaines</span>
+          <h2 class="section__title">Mes domaines</h2>
+          <span class="section__subtitle">Six terrains sur lesquels je travaille, du câble au déploiement.</span>
+        </div>
+
+        <div class="domains__grid container reveal">
+          <div class="domains__row domains__row--top">
+
+            <!-- Réseau -->
+            <article class="domain-card" data-domain="network">
+              <header class="domain-card__head">
+                <span class="domain-card__label">Réseau</span>
+                <h3 class="domain-card__title">Segmentation, VLAN et commutation</h3>
+              </header>
+              <div class="domain-card__visual" aria-hidden="true">
+                <svg class="topo" viewBox="0 0 320 208">
+                  <g class="topo__grid">
+                    <line x1="56" y1="44" x2="264" y2="44" /><line x1="56" y1="104" x2="264" y2="104" /><line x1="56" y1="164" x2="264" y2="164" />
+                    <line x1="56" y1="44" x2="56" y2="164" /><line x1="160" y1="44" x2="160" y2="164" /><line x1="264" y1="44" x2="264" y2="164" />
+                  </g>
+                  <line class="topo__link" x1="160" y1="104" x2="56" y2="44" />
+                  <line class="topo__link" x1="160" y1="104" x2="264" y2="44" />
+                  <line class="topo__link" x1="160" y1="104" x2="264" y2="164" />
+                  <g class="topo__nodes">
+                    <circle cx="56" cy="44" r="5" /><circle cx="160" cy="44" r="5" /><circle cx="264" cy="44" r="5" />
+                    <circle cx="56" cy="104" r="5" /><circle cx="264" cy="104" r="5" />
+                    <circle cx="56" cy="164" r="5" /><circle cx="160" cy="164" r="5" /><circle cx="264" cy="164" r="5" />
+                  </g>
+                  <circle class="topo__node-on" cx="56" cy="44" r="5" />
+                  <circle class="topo__node-on" cx="264" cy="44" r="5" />
+                  <circle class="topo__node-on" cx="264" cy="164" r="5" />
+                  <rect class="topo__core" x="142" y="94" width="36" height="20" rx="4" />
+                  <rect class="topo__core-on" x="142" y="94" width="36" height="20" rx="4" />
+                </svg>
+              </div>
+            </article>
+
+            <!-- Supervision -->
+            <article class="domain-card domain-card--wide" data-domain="monitoring">
+              <header class="domain-card__head">
+                <span class="domain-card__label">Supervision</span>
+                <h3 class="domain-card__title">Supervision SNMP et alerting</h3>
+              </header>
+              <div class="domain-card__visual" aria-hidden="true">
+                <div class="mon">
+                  <div class="mon__panel">
+                    <div class="mon__top">
+                      <span>Trafic · eth0</span>
+                      <span class="mon__state"><span class="mon__dot"></span><span class="mon__state-text">OK</span></span>
+                    </div>
+                    <svg class="mon__chart" viewBox="0 0 320 96" preserveAspectRatio="none">
+                      <g class="mon__grid"><line x1="0" y1="24" x2="320" y2="24" /><line x1="0" y1="48" x2="320" y2="48" /><line x1="0" y1="72" x2="320" y2="72" /></g>
+                      <g class="mon__series"><path class="mon__line" d="" /></g>
+                    </svg>
+                  </div>
+                  <div class="mon__stats">
+                    <div class="mon__stat" data-stat="latency"><span class="mon__stat-label">Latence</span><span class="mon__stat-value">13 ms</span></div>
+                    <div class="mon__stat"><span class="mon__stat-label">Disponibilité</span><span class="mon__stat-value">99,98 %</span></div>
+                    <div class="mon__stat"><span class="mon__stat-label">Interfaces UP</span><span class="mon__stat-value">24/24</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Sécurité -->
+            <article class="domain-card" data-domain="security">
+              <header class="domain-card__head">
+                <span class="domain-card__label">Sécurité</span>
+                <h3 class="domain-card__title">Filtrage, durcissement et CTF</h3>
+              </header>
+              <div class="domain-card__visual" aria-hidden="true">
+                <div class="fw">
+                  <span class="fw__lane fw__lane--1"></span>
+                  <span class="fw__lane fw__lane--2"></span>
+                  <span class="fw__lane fw__lane--3"></span>
+                  <span class="fw__wall"></span>
+                  <span class="fw__wall-label">Pare-feu</span>
+                  <div class="fw__packets"></div>
+                  <div class="fw__static">
+                    <span class="fw__packet fw__packet--lane1 fw__packet--s1"></span>
+                    <span class="fw__packet fw__packet--lane2 fw__packet--s2"></span>
+                    <span class="fw__packet fw__packet--lane3 fw__packet--s3"></span>
+                    <span class="fw__packet fw__packet--lane1 fw__packet--blocked is-dropped"><span class="fw__drop">DROP</span></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="domains__row domains__row--bottom">
+
+            <!-- Conteneurs -->
+            <article class="domain-card" data-domain="containers">
+              <header class="domain-card__head">
+                <span class="domain-card__label">Conteneurs</span>
+                <h3 class="domain-card__title">Virtualisation, conteneurs et Linux</h3>
+              </header>
+              <div class="domain-card__visual" aria-hidden="true">
+                <div class="ctr">
+                  <div class="ctr__top"><span>Docker</span><span class="ctr__count">4/4 UP</span></div>
+                  <ul class="ctr__list">
+                    <li class="ctr__item" data-state="up"><span class="ctr__row"><span class="ctr__name">Nextcloud</span><span class="ctr__dot"></span></span><span class="ctr__status">UP</span></li>
+                    <li class="ctr__item" data-state="up"><span class="ctr__row"><span class="ctr__name">Jellyfin</span><span class="ctr__dot"></span></span><span class="ctr__status">UP</span></li>
+                    <li class="ctr__item" data-state="up"><span class="ctr__row"><span class="ctr__name">n8n</span><span class="ctr__dot"></span></span><span class="ctr__status">UP</span></li>
+                    <li class="ctr__item" data-state="up"><span class="ctr__row"><span class="ctr__name">Frigate</span><span class="ctr__dot"></span></span><span class="ctr__status">UP</span></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Stack -->
+            <article class="domain-card domain-card--wide" data-domain="stack">
+              <header class="domain-card__head">
+                <span class="domain-card__label">Stack</span>
+                <h3 class="domain-card__title">Ma stack, du front à l'infra</h3>
+              </header>
+              <div class="domain-card__visual domain-card__visual--bleed" aria-hidden="true">
+                <div class="stack">
+                  <svg class="stack__cable"><path class="stack__path" d="" /></svg>
+                  <span class="stack__tile"><i class="fab fa-python"></i></span>
+                  <span class="stack__tile"><i class="fab fa-js"></i></span>
+                  <span class="stack__tile"><i class="fab fa-html5"></i></span>
+                  <span class="stack__tile"><i class="fab fa-java"></i></span>
+                  <span class="stack__tile"><i class="fab fa-linux"></i></span>
+                  <span class="stack__tile"><i class="fab fa-windows"></i></span>
+                  <span class="stack__tile"><i class="fab fa-git-alt"></i></span>
+                  <span class="stack__tile"><i class="fab fa-github"></i></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Déploiement -->
+            <article class="domain-card" data-domain="deploy">
+              <header class="domain-card__head">
+                <span class="domain-card__label">Déploiement</span>
+                <h3 class="domain-card__title">Applications web, CI/CD et mise en prod</h3>
+              </header>
+              <div class="domain-card__visual" aria-hidden="true">
+                <ol class="deploy">
+                  <li class="deploy__step" data-state="done"><span class="deploy__box"><span class="deploy__ring"></span><span class="deploy__fill"></span><span class="deploy__dot"></span><svg class="deploy__check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></span><span class="deploy__label">commit</span></li>
+                  <li class="deploy__link is-done"><span></span></li>
+                  <li class="deploy__step" data-state="done"><span class="deploy__box"><span class="deploy__ring"></span><span class="deploy__fill"></span><span class="deploy__dot"></span><svg class="deploy__check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></span><span class="deploy__label">test</span></li>
+                  <li class="deploy__link is-done"><span></span></li>
+                  <li class="deploy__step" data-state="done"><span class="deploy__box"><span class="deploy__ring"></span><span class="deploy__fill"></span><span class="deploy__dot"></span><svg class="deploy__check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></span><span class="deploy__label">build</span></li>
+                  <li class="deploy__link is-done"><span></span></li>
+                  <li class="deploy__step" data-state="done"><span class="deploy__box"><span class="deploy__ring"></span><span class="deploy__fill"></span><span class="deploy__dot"></span><svg class="deploy__check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></span><span class="deploy__label">deploy</span></li>
+                </ol>
+              </div>
+            </article>
+
           </div>
         </div>
       </section>
@@ -1825,6 +1988,7 @@
     <script src="assets/stages.js" defer></script>
     <script src="assets/portfolio.js" defer></script>
     <script src="assets/effects.js" defer></script>
+    <script src="assets/domains.js" defer></script>
     <script src="assets/contact.js" defer></script>
   </body>
 </html>
