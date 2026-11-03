@@ -1660,6 +1660,8 @@ a.availability:hover .availability__cta::after,
   transition: transform 600ms var(--ease);
 }
 .certif-card:hover .certif-card__media img { transform: scale(1.03); }
+/* Badge carré (Credly) : affiché en entier plutôt que rogné */
+.certif-card__media--badge img { object-fit: contain; padding: 18px; }
 
 .certification__img-hint {
   position: absolute;

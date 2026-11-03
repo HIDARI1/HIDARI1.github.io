@@ -308,19 +308,12 @@ modalCloses.forEach((modalClose) => {
         '<ul><li>Modes 5G : eMBB, uRLLC, mMTC</li><li>Fonctions coeur : gNB, AMF, SMF, UPF, UDM, AUSF</li><li>Gestion des connexions radio et réduction de la signalisation</li><li>Sécurité radio, interconnexion de réseaux et interfaces SBI/SBA</li></ul></div>' +
         '<div class="certif-modal__section"><p class="certif-modal__section-title">Compétences acquises</p><div class="certif-modal__tags"><span class="certif-modal__tag">5G Core</span><span class="certif-modal__tag">SBA/SBI</span><span class="certif-modal__tag">Sécurité 5G</span><span class="certif-modal__tag">Fonctions réseau</span><span class="certif-modal__tag">Télécommunications</span></div></div>'
     },
-    gbms: {
-      title: "Global Business Management System 2.0 — Hitachi Rail",
-      body: '<div class="certif-modal__section"><p class="certif-modal__section-title">Organisme</p><p><strong>Hitachi Rail</strong> — Learning &amp; Development (Global Catalogue) · Durée : 30 min</p></div>' +
-        '<div class="certif-modal__section"><p class="certif-modal__section-title">Contenu de la formation</p><p>Vue d\'ensemble du <strong>Global Business Management System 2.0</strong>, le système de management interne du groupe :</p>' +
-        '<ul><li>Objectifs du GBMS 2.0</li><li>Contenus du GBMS 2.0</li><li>Architecture du GBMS 2.0</li><li>Panorama des politiques Hitachi</li><li>Accès et utilisation du GBMS 2.0</li></ul></div>' +
-        '<div class="certif-modal__section"><p class="certif-modal__section-title">Compétences acquises</p><div class="certif-modal__tags"><span class="certif-modal__tag">Système de management</span><span class="certif-modal__tag">Processus internes</span><span class="certif-modal__tag">Politiques Hitachi</span><span class="certif-modal__tag">Gouvernance</span><span class="certif-modal__tag">GTS</span></div></div>'
-    },
-    dataprotection: {
-      title: "Protection des données personnelles — Hitachi Rail",
-      body: '<div class="certif-modal__section"><p class="certif-modal__section-title">Organisme</p><p><strong>Hitachi Rail</strong> — Learning &amp; Development (Global Catalogue) · Durée : 30 min</p></div>' +
-        '<div class="certif-modal__section"><p class="certif-modal__section-title">Contenu de la formation</p><p>Formation sur la <strong>protection des données personnelles</strong> dans le cadre du RGPD :</p>' +
-        '<ul><li>Comprendre pourquoi la protection des données est essentielle</li><li>Cadre législatif et identification des données personnelles</li><li>Finalité d\'un traitement et base légale</li><li>Conditions de partage et de transfert hors de l\'Espace Économique Européen</li><li>Durée de conservation et mesures de sécurité</li><li>Information et droits des personnes, conduite en cas de violation de données</li></ul></div>' +
-        '<div class="certif-modal__section"><p class="certif-modal__section-title">Compétences acquises</p><div class="certif-modal__tags"><span class="certif-modal__tag">RGPD</span><span class="certif-modal__tag">Données personnelles</span><span class="certif-modal__tag">Transferts hors UE</span><span class="certif-modal__tag">Base légale</span><span class="certif-modal__tag">Violation de données</span></div></div>'
+    ciscocyber: {
+      title: "Introduction to Cybersecurity — Cisco",
+      body: '<div class="certif-modal__section"><p class="certif-modal__section-title">Organisme</p><p><strong>Cisco Networking Academy</strong> — badge délivré via Credly</p></div>' +
+        '<div class="certif-modal__section"><p class="certif-modal__section-title">Contenu de la formation</p><p>Cours d\'initiation aux <strong>fondamentaux de la cybersécurité</strong> :</p>' +
+        '<ul><li>Le monde de la cybersécurité et ses enjeux</li><li>Attaques, concepts et techniques</li><li>Protéger ses données et sa vie privée</li><li>Protéger une organisation</li><li>Les métiers de la cybersécurité</li></ul></div>' +
+        '<div class="certif-modal__section"><p class="certif-modal__section-title">Compétences acquises</p><div class="certif-modal__tags"><span class="certif-modal__tag">Cybermenaces</span><span class="certif-modal__tag">Protection des données</span><span class="certif-modal__tag">Sécurité des appareils</span><span class="certif-modal__tag">Défense des organisations</span></div></div>'
     },
     missiongdpr: {
       title: "Mission GDPR — Hitachi Rail",
