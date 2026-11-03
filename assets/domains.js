@@ -1,5 +1,5 @@
 /* ============================================================
-   CARTES ILLUSTRATIVES — visuels des six cartes animées,
+   CARTES ILLUSTRATIVES — visuels des cartes animées,
    réparties dans le site à côté du contenu qu'elles illustrent.
    Chaque visuel ne tourne que lorsque sa carte est à l'écran.
    En prefers-reduced-motion, le HTML affiche déjà l'état final :
@@ -140,62 +140,7 @@
     });
   })();
 
-  /* ─────────── 3. SÉCURITÉ : paquets filtrés, un sur quatre rejeté ─────────── */
-  (function security() {
-    var el = card('security');
-    if (!el) return;
-    var box = el.querySelector('.fw');
-    var layer = el.querySelector('.fw__packets');
-    var INSET = 16;    // marge des voies
-    var SIZE = 12;     // côté d'un paquet
-    var BARRIER = 0.58;
-    var count = 0;
-
-    function spawn() {
-      var id = count++;
-      var dropped = id % 4 === 3;
-      var packet = document.createElement('span');
-      packet.className = 'fw__packet fw__packet--lane' + (id % 3 + 1);
-      if (dropped) {
-        var label = document.createElement('span');
-        label.className = 'fw__drop';
-        label.textContent = 'DROP';
-        packet.appendChild(label);
-      }
-      layer.appendChild(packet);
-
-      var width = box.clientWidth;
-      var end = dropped ? BARRIER * width - INSET - SIZE - 1 : width - INSET;
-      var move = packet.animate(
-        [{ transform: 'translateX(-' + (INSET + SIZE) + 'px)' }, { transform: 'translateX(' + end.toFixed(1) + 'px)' }],
-        { duration: dropped ? 1600 : 3400, easing: dropped ? EASE : 'linear', fill: 'forwards' }
-      );
-      move.onfinish = function () {
-        if (!dropped) {
-          packet.remove();
-          return;
-        }
-        packet.classList.add('is-dropped');
-        packet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 900, fill: 'forwards' })
-          .onfinish = function () { packet.remove(); };
-      };
-    }
-
-    function eachAnimation(fn) {
-      layer.querySelectorAll('.fw__packet').forEach(function (packet) {
-        packet.getAnimations().forEach(fn);
-      });
-    }
-
-    ticker(el, 700, spawn);
-    whenVisible(el, function () {
-      eachAnimation(function (a) { a.play(); });
-    }, function () {
-      eachAnimation(function (a) { a.pause(); });
-    });
-  })();
-
-  /* ─────────── 4. CONTENEURS : les services démarrent l'un après l'autre ─────────── */
+  /* ─────────── 3. CONTENEURS : les services démarrent l'un après l'autre ─────────── */
   (function containers() {
     var el = card('containers');
     if (!el) return;
@@ -220,7 +165,7 @@
     ticker(el, 450, function (tick) { render(tick % CYCLE); });
   })();
 
-  /* ─────────── 5. STACK : les icônes circulent sur le câble ─────────── */
+  /* ─────────── 4. STACK : les icônes circulent sur le câble ─────────── */
   (function stack() {
     var el = card('stack');
     if (!el) return;
@@ -291,23 +236,6 @@
       anims.forEach(function (anim) { anim.pause(); });
       waves.forEach(function (wave) { if (wave.playState === 'running') wave.pause(); });
     });
-  })();
-
-  /* ─────────── 6. DÉPLOIEMENT : commit → test → build → deploy ─────────── */
-  (function deploy() {
-    var el = card('deploy');
-    if (!el) return;
-    var steps = el.querySelectorAll('.deploy__step');
-    var links = el.querySelectorAll('.deploy__link');
-    var CYCLE = steps.length * 2 + 4;
-
-    function render(phase) {
-      steps.forEach(function (step, i) { step.setAttribute('data-state', stepState(i, phase)); });
-      links.forEach(function (link, i) { link.classList.toggle('is-done', stepState(i, phase) === 'done'); });
-    }
-
-    render(0);
-    ticker(el, 500, function (tick) { render(tick % CYCLE); });
   })();
 
 })();
