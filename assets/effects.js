@@ -176,6 +176,23 @@
     });
   })();
 
+  /* ─────────── 5 bis. ÉTIQUETTES EN CASCADE ─────────── */
+  /* Tags, puces et listes courtes apparaissent l'un après l'autre (40 ms d'écart). */
+  (function initTagCascade() {
+    var groups = document.querySelectorAll(
+      '.about-facts__list, .interest-list, .hl-flyerfx__tags, .portfolio-tech, .portfolio-chips, ' +
+      '.portfolio-done, .steps, .stage-chips, .veille-focus-tags, .bts-tabs__skills'
+    );
+    var MAX_STEP = 8;
+    groups.forEach(function (group) {
+      group.classList.add('tag-cascade');
+      Array.prototype.forEach.call(group.children, function (child, i) {
+        child.style.setProperty('--t', Math.min(i, MAX_STEP));
+      });
+    });
+    onVisible(groups, 0.2);
+  })();
+
   /* ─────────── 6. SÉPARATEURS ─────────── */
   /* Les lignes de séparation se dessinent de gauche à droite. */
   onVisible(document.querySelectorAll('.footer, .marquee, .stage1__head'), 0.1);
@@ -199,7 +216,7 @@
 
     function run(item) {
       var start = null;
-      var DURATION = 900;
+      var DURATION = 700;
       function frame(t) {
         if (start === null) start = t;
         var p = Math.min((t - start) / DURATION, 1);
@@ -255,12 +272,13 @@
   })();
 
   /* ─────────── 9. INCLINAISON 3D + REFLET ─────────── */
-  /* Cartes projet et Domaines : 6° au plus, reflet doux sous le curseur. */
+  /* Cartes projet et Domaines : 6° au plus ; certifications : 4° (elles sont
+     dans un défilement horizontal qui rognerait une inclinaison plus forte). */
   (function initTilt() {
     if (reduce || !finePointer) return;
-    var MAX = 6;
 
-    document.querySelectorAll('.portfolio-card, .domain-card').forEach(function (card) {
+    document.querySelectorAll('.portfolio-card, .domain-card, .certif-card').forEach(function (card) {
+      var MAX = card.classList.contains('certif-card') ? 4 : 6;
       var frame = null;
       var point = null;
       card.classList.add('tilt');
@@ -364,7 +382,9 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
     });
-    document.querySelectorAll('.marquee, .home__subtitle, .domain-card, .availability').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(
+      '.marquee, .home__subtitle, .domain-card, .availability, .home__eyebrow, .qualification__badge, .portfolio-status--wip'
+    ).forEach(function (el) { io.observe(el); });
   })();
 
 })();

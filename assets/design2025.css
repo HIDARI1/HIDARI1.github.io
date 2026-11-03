@@ -239,11 +239,11 @@ input, textarea { font: inherit; color: inherit; }
   inset: 0;
   background: var(--accent);
   border-radius: 50%;
-  animation: dot-pulse 2s var(--ease) infinite;
+  animation: breathe 700ms ease-in-out infinite alternate;
 }
-@keyframes dot-pulse {
-  0% { opacity: .6; transform: scale(1); }
-  70%, 100% { opacity: 0; transform: scale(2.8); }
+@keyframes breathe {
+  from { opacity: .7; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.2); }
 }
 .availability__cta {
   display: inline-flex;
@@ -1330,7 +1330,7 @@ a.availability:hover .availability__cta::after,
 .ctr__dot::after { content: ""; position: absolute; inset: 0; opacity: 0; }
 .ctr__dot::before { background: var(--fg); }
 .ctr__dot::after { background: var(--accent); transition: opacity 300ms var(--ease); }
-.ctr__item[data-state="starting"] .ctr__dot::before { animation: pulse 900ms var(--ease) infinite alternate; }
+.ctr__item[data-state="starting"] .ctr__dot::before { animation: pulse 700ms var(--ease) infinite alternate; }
 .ctr__item[data-state="up"] { border-color: var(--line-hover); }
 .ctr__item[data-state="up"] .ctr__dot::after { opacity: 1; }
 .ctr__item[data-state="up"] .ctr__status { color: var(--fg); }
@@ -1416,7 +1416,7 @@ a.availability:hover .availability__cta::after,
   transition: transform 500ms var(--ease);
 }
 .deploy__step[data-state="running"] .deploy__ring { opacity: 1; }
-.deploy__step[data-state="running"] .deploy__dot { background: var(--fg); animation: pulse 900ms var(--ease) infinite alternate; }
+.deploy__step[data-state="running"] .deploy__dot { background: var(--fg); animation: pulse 700ms var(--ease) infinite alternate; }
 .deploy__step[data-state="done"] .deploy__fill { opacity: 1; transform: none; }
 .deploy__step[data-state="done"] .deploy__check { opacity: 1; }
 .deploy__step[data-state="done"] .deploy__dot { opacity: 0; }
@@ -1633,6 +1633,7 @@ a.availability:hover .availability__cta::after,
 .certif-slider__nav:disabled { opacity: 0; visibility: hidden; }
 
 .certif-card {
+  position: relative;
   display: flex;
   flex: 0 0 330px;
   flex-direction: column;
@@ -1659,7 +1660,6 @@ a.availability:hover .availability__cta::after,
   cursor: zoom-in;
   transition: transform 600ms var(--ease);
 }
-.certif-card:hover .certif-card__media img { transform: scale(1.03); }
 /* Badge carré (Credly) : affiché en entier plutôt que rogné */
 .certif-card__media--badge img { object-fit: contain; padding: 18px; }
 
@@ -2480,7 +2480,7 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
 .anim .marquee::after,
 .anim .stage1__head::after {
   transform: scaleX(0);
-  transition: transform 900ms var(--ease);
+  transition: transform 700ms var(--ease);
 }
 .anim .marquee::after { transition-delay: 150ms; }
 .anim .footer.revealed::before,
@@ -2492,7 +2492,7 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
 .anim .qualification__content::before {
   transform: scaleY(0);
   transform-origin: top;
-  transition: transform 900ms var(--ease) 150ms;
+  transition: transform 700ms var(--ease) 150ms;
 }
 .anim .qualification__sections.revealed .qualification__content::before { transform: none; }
 
@@ -2548,7 +2548,88 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
 
 /* Boucles décoratives en pause hors écran */
 .is-offscreen,
-.is-offscreen * { animation-play-state: paused !important; }
+.is-offscreen *,
+.is-offscreen::before,
+.is-offscreen *::before,
+.is-offscreen *::after { animation-play-state: paused !important; }
+
+/* ── 18 bis. MICRO-INTERACTIONS ──────────────────────────── */
+/* Cartes projet, certifications et Domaines : bordure d'accent en fondu au survol
+   (calque superposé, seule son opacité change). */
+.portfolio-card::before,
+.certif-card::before,
+.domain-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 250ms var(--ease);
+}
+
+/* Étiquettes et listes courtes : apparition en cascade (posé par effects.js) */
+.anim .tag-cascade > * {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 350ms var(--ease), transform 350ms var(--ease);
+  transition-delay: calc(var(--t, 0) * 40ms);
+}
+.anim .tag-cascade.revealed > * { opacity: 1; transform: none; }
+
+/* Points de statut : respiration douce */
+@keyframes dot-breathe {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: .45; transform: scale(.8); }
+}
+.home__eyebrow::before,
+.qualification__badge-dot,
+.portfolio-status--wip::before,
+.mon__dot { animation: dot-breathe 700ms ease-in-out infinite alternate; }
+
+/* Icônes : petit saut et légère rotation quand on survole leur carte (souris uniquement) */
+.about-card__icon,
+.hl-card__icon,
+.skill-tab-card i,
+.bts-intro__feature-icon,
+.bts-intro__why-item i,
+.stage-callout__icon,
+.stage-mission__icon,
+.stage-skill__icon,
+.stage-deliv-card__icon,
+.stage-soon__icon,
+.veille-tool i,
+.veille-trend__icon,
+.contact__icon,
+.about-facts__icon,
+.certif-card__org i { transition: transform 300ms var(--ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-card:hover::before,
+  .certif-card:hover::before,
+  .domain-card:hover::before { opacity: .7; }
+
+  /* Logo de la certification qui se soulève, léger zoom */
+  .certif-card:hover .certif-card__media img { transform: translateY(-4px) scale(1.04); }
+
+  .about-card:hover .about-card__icon,
+  .hl-card:hover .hl-card__icon,
+  .skill-tab-card:hover i,
+  .bts-intro__feature:hover .bts-intro__feature-icon,
+  .bts-intro__why-item:hover i,
+  .stage-callout:hover .stage-callout__icon,
+  .stage-mission:hover .stage-mission__icon,
+  .stage-skill:hover .stage-skill__icon,
+  .stage-deliv-card:hover .stage-deliv-card__icon,
+  .stage-soon:hover .stage-soon__icon,
+  .veille-tool:hover i,
+  .veille-trend:hover .veille-trend__icon,
+  .contact__information:hover .contact__icon,
+  .about-facts__list li:hover .about-facts__icon,
+  .certif-card:hover .certif-card__org i { transform: translateY(-3px) rotate(-6deg); }
+}
 
 /* ── 19. RESPONSIVE ──────────────────────────────────────── */
 @media (max-width: 1024px) {
@@ -2707,7 +2788,11 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   .typing-cursor,
   .ctr__dot::before,
   .deploy__dot,
-  .availability__dot::after { animation: none !important; }
+  .availability__dot::after,
+  .home__eyebrow::before,
+  .qualification__badge-dot,
+  .portfolio-status--wip::before,
+  .mon__dot { animation: none !important; }
   .reveal,
   .anim .split .word__inner,
   .anim .lines { transform: none; }
