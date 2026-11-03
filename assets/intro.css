@@ -1,0 +1,320 @@
+/* ============================================================
+   PAGE D'INTRODUCTION (index.html)
+   Animation d'entrée adaptée d'un projet sous licence MIT :
+   voir licenses/portfolio-introduction-LICENSE.txt.
+   Mêmes tokens que le site ; uniquement transform et opacity.
+   ============================================================ */
+
+:root {
+  --bg: #050505;
+  --surface: #0b0b0b;
+  --surface-hover: #111111;
+  --line: rgba(255,255,255,.09);
+  --line-hover: rgba(255,255,255,.16);
+  --fg: #ededed;
+  --muted: #8a8a8a;
+  --accent: #efb5a3;
+
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.04);
+  --shadow-md: 0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+
+::selection { background: rgba(239,181,163,.12); color: var(--fg); }
+
+/* ── Mise en page ─────────────────────────────────────────── */
+.intro {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 48px 20px;
+  overflow: hidden; /* les pièces du monogramme arrivent de hors écran */
+}
+
+/* Le bloc démarre plus bas (logo au centre), puis remonte quand le texte arrive. */
+.intro__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+  text-align: center;
+  animation: stage-up 600ms var(--ease) 900ms both;
+}
+
+/* ── Monogramme ───────────────────────────────────────────── */
+.intro__logo {
+  position: relative;
+  width: 104px;
+  height: 84px;
+  margin-bottom: 28px;
+  transform: skewX(-12deg);
+}
+.intro__piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--fg);
+}
+.intro__piece--left { animation: piece-left 550ms var(--ease) 100ms both; }
+.intro__piece--right { animation: piece-right 550ms var(--ease) 100ms both; }
+
+/* Point d'accent qui ferme le monogramme, comme le point du nom */
+.intro__spark {
+  position: absolute;
+  right: -6px;
+  bottom: 4px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: spark 400ms var(--ease) 620ms both;
+}
+
+/* ── Nom et rôle ──────────────────────────────────────────── */
+.intro__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.intro__name-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: .06em .04em .1em;
+  vertical-align: top;
+}
+.intro__name-text {
+  display: inline-block;
+  animation: rise-mask 650ms var(--ease) 1000ms both;
+}
+.intro__dot { color: var(--accent); }
+
+.intro__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.intro__role {
+  margin: 18px 0 0;
+  font-size: clamp(14px, 1.8vw, 16px);
+  color: var(--muted);
+}
+/* Lettre par lettre (posé par intro.js) */
+.intro__role.is-split .ch {
+  opacity: 0;
+  animation: fade 250ms var(--ease) both;
+  animation-delay: calc(1350ms + var(--i) * 14ms);
+}
+
+/* ── Recherche de stage ───────────────────────────────────── */
+.intro__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  animation: rise 500ms var(--ease) 1900ms both;
+  transition: transform 200ms var(--ease);
+}
+.intro__availability strong { font-weight: 600; color: var(--fg); }
+.intro__availability:hover { transform: translateY(-1px); }
+.intro__availability-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.intro__availability-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: dot-pulse 2s var(--ease) infinite;
+}
+
+/* ── Navigation ───────────────────────────────────────────── */
+.intro__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  margin-top: 36px;
+  animation: rise 500ms var(--ease) 2050ms both;
+}
+
+/* Deux petits traits obliques apparaissent aux coins au survol */
+.intro__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: .6;
+  transition: opacity 200ms var(--ease);
+}
+.intro__link::before,
+.intro__link::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 1px;
+  background: var(--accent);
+  transform: rotate(-60deg) scaleX(0);
+  transition: transform 300ms var(--ease);
+}
+.intro__link::before { top: 9px; left: 4px; transform-origin: right center; }
+.intro__link::after { right: 4px; bottom: 9px; transform-origin: left center; }
+.intro__link:hover,
+.intro__link:focus-visible { opacity: 1; }
+.intro__link:hover::before,
+.intro__link:hover::after,
+.intro__link:focus-visible::before,
+.intro__link:focus-visible::after { transform: rotate(-60deg) scaleX(1); }
+
+/* ── Bouton et réseaux ────────────────────────────────────── */
+.intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  animation: rise 500ms var(--ease) 2200ms both;
+}
+.intro__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--bg);
+  background: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 200ms var(--ease);
+}
+.intro__cta::after { content: "→"; display: inline-block; transition: transform 200ms var(--ease); }
+.intro__cta:hover { transform: translateY(-1px); }
+.intro__cta:hover::after { transform: translateX(3px); }
+.intro__cta:active { transform: scale(.98); }
+
+.intro__social { display: flex; gap: 8px; }
+.intro__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 200ms var(--ease);
+}
+.intro__icon svg { width: 20px; height: 20px; transition: transform 250ms var(--ease); }
+.intro__icon:hover { transform: translateY(-1px); }
+.intro__icon:hover svg { transform: translateY(-2px); }
+
+/* ── Images clés ──────────────────────────────────────────── */
+@keyframes piece-left {
+  from { opacity: 0; transform: translateX(-46vw); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes piece-right {
+  from { opacity: 0; transform: translateX(46vw); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes spark {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stage-up {
+  from { transform: translateY(min(200px, 22vh)); }
+  to { transform: none; }
+}
+@keyframes rise-mask {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dot-pulse {
+  0% { opacity: .6; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(2.8); }
+}
+
+/* ── Mobile ───────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .intro { padding: 40px 16px; }
+  .intro__availability { flex-direction: column; gap: 8px; text-align: center; }
+  .intro__link { padding: 0 12px; }
+}
+
+/* ── Mouvement réduit : tout est affiché, en simple fondu ─── */
+@media (prefers-reduced-motion: reduce) {
+  .intro__stage,
+  .intro__piece,
+  .intro__spark,
+  .intro__name-text { animation: none; }
+  .intro__availability,
+  .intro__nav,
+  .intro__actions { animation: fade 400ms ease both; }
+  .intro__role.is-split .ch { animation: none; opacity: 1; }
+  .intro__availability-dot::after { animation: none; }
+  *, *::before, *::after { transition-property: opacity !important; }
+}
