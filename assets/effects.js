@@ -61,7 +61,7 @@
      un mot clé passe en couleur d'accent (fondu entre deux calques). */
   (function initSplit() {
     var KEYWORDS = {
-      about: 'suis-je', domaines: 'domaines', skills: 'compétence', qualification: 'parcours',
+      about: 'suis-je', skills: 'compétence', qualification: 'parcours',
       certification: 'Certifications', portfolio: 'Réalisations', bts: 'SIO', stages: 'Stages',
       veille: 'technologique', contact: 'Contactez-moi'
     };
@@ -160,7 +160,7 @@
       '.about-card', '.hl-card', '.skill-tab-card', '.certif-card', '.portfolio-card',
       '.bts-intro__highlight', '.bts-intro__feature', '.bts-intro__why-item',
       '.stage-mission', '.stage-skill', '.stage-deliv-card', '.veille-tool',
-      '.veille-trend', '.veille-card', '.domain-card', '.contact__information'
+      '.veille-trend', '.veille-card', '.contact__information'
     ].join(', ');
     var MAX_STEP = 6;
     var counts = new Map();
@@ -192,6 +192,10 @@
     });
     onVisible(groups, 0.2);
   })();
+
+  /* ─────────── 5 ter. CARTES ILLUSTRATIVES ─────────── */
+  /* Chaque carte glisse depuis le côté où elle est placée (voir le CSS). */
+  onVisible(document.querySelectorAll('.domain-figure'), 0.2);
 
   /* ─────────── 6. SÉPARATEURS ─────────── */
   /* Les lignes de séparation se dessinent de gauche à droite. */

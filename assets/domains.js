@@ -1,5 +1,6 @@
 /* ============================================================
-   DOMAINES — visuels des six cartes
+   CARTES ILLUSTRATIVES — visuels des six cartes animées,
+   réparties dans le site à côté du contenu qu'elles illustrent.
    Chaque visuel ne tourne que lorsque sa carte est à l'écran.
    En prefers-reduced-motion, le HTML affiche déjà l'état final :
    rien n'est animé.
@@ -8,14 +9,13 @@
 (function () {
   'use strict';
 
-  var section = document.getElementById('domaines');
-  if (!section || !('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var EASE = 'cubic-bezier(.22,1,.36,1)';
 
   function card(name) {
-    return section.querySelector('[data-domain="' + name + '"]');
+    return document.querySelector('.domain-card[data-domain="' + name + '"]');
   }
 
   /* Appelle start() quand la carte entre à l'écran, stop() quand elle en sort. */
