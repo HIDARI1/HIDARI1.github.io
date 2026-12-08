@@ -1787,7 +1787,7 @@ a.availability:hover .availability__cta::after,
 .rx-context .steps li { min-height: 0; padding: 4px 8px; font-size: 12.5px; background: var(--surface); }
 
 /* Niveau 3 : image à gauche, descriptif à droite */
-.rx-detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 28px; align-items: start; }
+.rx-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 28px; align-items: start; }
 .rx-detail__aside { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .rx-detail__media {
   aspect-ratio: 16 / 10;
@@ -1814,8 +1814,20 @@ a.availability:hover .availability__cta::after,
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
 }
-.rx-detail__period-label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
-.rx-detail__period-label i { font-weight: 400; color: var(--muted); }
+.rx-detail__period-label,
+.rx-detail__docs-label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.rx-detail__period-label i,
+.rx-detail__docs-label i { font-weight: 400; color: var(--muted); }
+/* Documents : dernier élément du descriptif, même bandeau que la période */
+.rx-detail .rx-detail__docs {
+  align-items: center;
+  gap: 8px 14px;
+  padding: 4px 4px 4px 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.rx-detail .rx-detail__docs .button--small { min-height: 30px; padding: 0 12px; }
 .rx-detail .portfolio-mission__grid { margin-bottom: 0; gap: 10px; }
 .rx-detail .portfolio-card { padding: 16px 18px; }
 .rx-detail .portfolio-card__title { margin-bottom: 8px; }
