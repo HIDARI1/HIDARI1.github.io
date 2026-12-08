@@ -1778,6 +1778,8 @@ a.availability:hover .availability__cta::after,
 }
 .rx-context__label { grid-column: 1 / 3; align-self: center; font-size: 12.5px; font-weight: 500; }
 .rx-context > .button { grid-column: 3; grid-row: 1; justify-self: end; }
+/* Les trois rubriques restent sur la 2e ligne, avec ou sans bouton de document */
+.rx-context__item { grid-row: 2; }
 .rx-context__title { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 13.5px; }
 .rx-context__title i { color: var(--muted); }
 .rx-context__item p { font-size: 13px; line-height: 1.55; }
@@ -1913,6 +1915,7 @@ a.availability:hover .availability__cta::after,
   .rx-context { grid-template-columns: 1fr; }
   .rx-context__label { grid-column: 1; }
   .rx-context > .button { grid-column: 1; grid-row: auto; justify-self: start; }
+  .rx-context__item { grid-row: auto; }
   .rx-detail { grid-template-columns: 1fr; }
   .rx-detail__media { aspect-ratio: 16 / 9; }
   .rx-tile__media--logo img { padding: 10%; }
