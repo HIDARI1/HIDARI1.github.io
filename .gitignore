@@ -11,3 +11,6 @@ desktop.ini
 .idea/
 *.swp
 *~
+
+# Fichiers de travail à intégrer (non publiés)
+a-integrer/

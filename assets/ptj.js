@@ -239,7 +239,8 @@ modalCloses.forEach((modalClose) => {
       e.stopPropagation();
       var galleryAttr = img.getAttribute("data-gallery");
       if (galleryAttr) {
-        openLightbox(JSON.parse(galleryAttr), 0);
+        // data-gallery-index : la galerie s'ouvre sur l'image cliquée (photos du stage).
+        openLightbox(JSON.parse(galleryAttr), parseInt(img.getAttribute("data-gallery-index"), 10) || 0);
       } else {
         openLightbox([img.src], 0);
       }
@@ -314,6 +315,20 @@ modalCloses.forEach((modalClose) => {
         '<div class="certif-modal__section"><p class="certif-modal__section-title">Contenu de la formation</p><p>Cours d\'initiation aux <strong>fondamentaux de la cybersécurité</strong> :</p>' +
         '<ul><li>Le monde de la cybersécurité et ses enjeux</li><li>Attaques, concepts et techniques</li><li>Protéger ses données et sa vie privée</li><li>Protéger une organisation</li><li>Les métiers de la cybersécurité</li></ul></div>' +
         '<div class="certif-modal__section"><p class="certif-modal__section-title">Compétences acquises</p><div class="certif-modal__tags"><span class="certif-modal__tag">Cybermenaces</span><span class="certif-modal__tag">Protection des données</span><span class="certif-modal__tag">Sécurité des appareils</span><span class="certif-modal__tag">Défense des organisations</span></div></div>'
+    },
+    cisconetbasics: {
+      title: "Networking Basics — Cisco",
+      body: '<div class="certif-modal__section"><p class="certif-modal__section-title">Organisme</p><p><strong>Cisco Networking Academy</strong> — badge délivré via Credly</p></div>' +
+        '<div class="certif-modal__section"><p class="certif-modal__section-title">Contenu de la formation</p><p>Cours sur les <strong>fondations des réseaux</strong> : équipements, supports et protocoles réseau.</p>' +
+        '<ul><li>Observer la circulation des données dans un réseau</li><li>Configurer des appareils pour les connecter à un réseau</li><li>Utiliser les applications et protocoles réseau pour accomplir des tâches courantes</li></ul></div>' +
+        '<div class="certif-modal__section"><p class="certif-modal__section-title">Compétences acquises</p><div class="certif-modal__tags"><span class="certif-modal__tag">Adresses IPv4</span><span class="certif-modal__tag">Supports réseau</span><span class="certif-modal__tag">Protocoles et normes</span><span class="certif-modal__tag">Accès sans fil</span><span class="certif-modal__tag">Services de la couche application</span><span class="certif-modal__tag">Types de réseaux</span></div></div>'
+    },
+    cisconetdevices: {
+      title: "Networking Devices and Initial Configuration — Cisco",
+      body: '<div class="certif-modal__section"><p class="certif-modal__section-title">Organisme</p><p><strong>Cisco Networking Academy</strong> — badge délivré via Credly</p></div>' +
+        '<div class="certif-modal__section"><p class="certif-modal__section-title">Contenu de la formation</p><p>Suite de Networking Basics : les <strong>équipements réseau et leur configuration</strong>, une base vers la certification CCNA.</p>' +
+        '<ul><li>Caractéristiques et avantages du cloud et de la virtualisation</li><li>Attribution des adresses IP, manuelle et automatique</li><li>Calcul d\'un plan d\'adressage IPv4</li><li>Configuration d\'équipements Cisco pour créer un petit réseau, puis tests de connectivité</li></ul></div>' +
+        '<div class="certif-modal__section"><p class="certif-modal__section-title">Compétences acquises</p><div class="certif-modal__tags"><span class="certif-modal__tag">Cisco IOS</span><span class="certif-modal__tag">Équipements Cisco</span><span class="certif-modal__tag">Sous-réseaux IPv4</span><span class="certif-modal__tag">Système binaire</span><span class="certif-modal__tag">DHCP</span><span class="certif-modal__tag">DNS</span><span class="certif-modal__tag">ARP</span><span class="certif-modal__tag">Ethernet</span><span class="certif-modal__tag">Couches réseau et transport</span><span class="certif-modal__tag">Conception hiérarchique</span><span class="certif-modal__tag">Virtualisation et cloud</span></div></div>'
     },
     missiongdpr: {
       title: "Mission GDPR — Hitachi Rail",

@@ -1,0 +1,33 @@
+{
+  "miseAJour": "2026-06-19",
+  "articles": [
+    {
+      "titre": "pourquoi l’outil de recherche en ligne de données volées est-il illégal",
+      "source": "BFM Tech",
+      "date": "2026-06-14",
+      "lien": "https://www.bfmtv.com/tech/cybersecurite/searcher-pourquoi-l-outil-de-recherche-en-ligne-de-donnees-volees-est-il-illegal-et-surtout-que-risquent-ses-utilisateurs_AV-202606140272.html",
+      "resume": "Searcher permet de facilement chercher, dans des bases de données provenant de piratages de société et institution."
+    },
+    {
+      "titre": "Oracle frappé par des hackers au travers d’une faille zero-day",
+      "source": "L'usine digitale",
+      "date": "2026-06-13",
+      "lien": "https://www.usine-digitale.fr/informatique/oracle/oracle-sous-le-feu-des-hackers-avec-une-faille-zero-day-dans-son-logiciel-peoplesoft.6NUL2MSBO5HHFKGBXOWMFVOAMY.html",
+      "resume": "Des centaines de milliers de dossiers étudiants volés : c’est le bilan provisoire d’une cyberattaque d’ampleur menée par ShinyHunters contre des clients du logiciel PeopleSoft d’Oracle."
+    },
+    {
+      "titre": "Les entreprises françaises ne voient pas leurs vulnérabilités",
+      "source": "LeMagIT",
+      "date": "2026-06-15",
+      "lien": "https://www.lemagit.fr/actualites/366644380/Les-entreprises-francaises-ne-voient-pas-leurs-vulnerabilites",
+      "resume": "Le baromètre de Cybermalveillance.fr confirme qu’un déni persiste chez les entreprises françaises sur leur cybersécurité. Conséquence, elles investissent trop peu, ou trop tard."
+    },
+    {
+      "titre": "Les cyberattaques en 2025",
+      "source": "LeBigData",
+      "date": "2026-05-13",
+      "lien": "https://www.lebigdata.fr/exaforce-leve-125-millions-de-dollars-pour-sa-plateforme-de-cybersecurite-ia",
+      "resume": "La startup Exaforce développe une plateforme de cybersécurité basée sur l'intelligence artificielle. Cette importante levée de fonds montre l'essor des technologies IA dans la protection des données."
+    }
+  ]
+}

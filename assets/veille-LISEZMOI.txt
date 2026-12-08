@@ -1,0 +1,5 @@
+Ajouter un article à la veille (section « Articles récents ») : tout se passe dans assets/veille.json, sans toucher au HTML.
+1. Dans la liste "articles", copiez un bloc { ... } existant et collez-le juste après le crochet [ , suivi d'une virgule.
+2. Remplacez "titre", "source", "date" (format AAAA-MM-JJ), "lien" (adresse en https://) et "resume" (une phrase).
+3. Mettez "miseAJour" à la date du jour (AAAA-MM-JJ) ; les articles s'affichent du plus récent au plus ancien, tout seuls.
+4. Vérifiez les guillemets droits " et les virgules (aucune après le dernier bloc), enregistrez, puis publiez sur GitHub.
