@@ -1,6 +1,6 @@
 /* ============================================================
    PORTFOLIO — Saad Rhazzoul · BTS SIO SISR
-   Direction : noir sobre, un seul accent, surfaces opaques.
+   Direction : gris anthracite sobre, un seul accent, surfaces opaques.
    Couleurs, rayons et ombres passent uniquement par les tokens.
    ============================================================ */
 
@@ -8,13 +8,13 @@
 
 /* ── 1. TOKENS ───────────────────────────────────────────── */
 :root {
-  --bg: #050505;
-  --surface: #0b0b0b;
-  --surface-hover: #111111;
+  --bg: #1c1c1c;          /* gris anthracite : même valeur que le fond Velvet Haze */
+  --surface: #222222;
+  --surface-hover: #292929;
   --line: rgba(255,255,255,.09);
   --line-hover: rgba(255,255,255,.16);
   --fg: #ededed;
-  --muted: #8a8a8a;
+  --muted: #a1a1a1;       /* 4,5:1 au moins sur le fond, même sous la lumière de la souris */
   --accent: #efb5a3;
   --accent-soft: rgba(239,181,163,.12);
 
@@ -204,6 +204,8 @@ input, textarea { font: inherit; color: inherit; }
   color: var(--muted);
 }
 .steps--tags li::before { content: none; }
+/* Étiquettes sans numéro : texte en ligne (un <strong> ne doit pas devenir une colonne) */
+.steps--tags li { display: inline-block; padding: 6px 10px; }
 .portfolio-card .steps li { background: var(--surface); }
 .veille-block__body > .steps { margin: -4px 0 16px; }
 
@@ -274,14 +276,14 @@ a.availability:hover .availability__cta::after,
 .grid { display: grid; }
 
 /* Blocs-cartes qui portent aussi la classe .container : la carte s'aligne sur le contenu. */
-.portfolio-hub.container,
+.rx.container,
 .bts-intro.container,
 .bts-tabs.container,
 .bts-e5.container {
   width: min(calc(100% - 2 * var(--gutter)), calc(var(--max-w) - 2 * var(--gutter)));
   max-width: none;
 }
-.portfolio-hub.container,
+.rx.container,
 .bts-tabs.container { padding-inline: 0; }
 
 .section {
@@ -323,12 +325,11 @@ a.availability:hover .availability__cta::after,
 
 /* Surface commune des grands blocs */
 .tabs-wrapper,
-.portfolio-hub,
+.rx,
 .bts-intro,
 .bts-tabs,
 .bts-e5,
 .stage1,
-.stage-soon,
 .veille-block__body,
 .contact__form,
 .home__stats {
@@ -369,7 +370,6 @@ a.availability:hover .availability__cta::after,
 .stage-callout__icon,
 .stage-skill__icon,
 .stage-deliv-card__icon,
-.stage-soon__icon,
 .veille-trend__icon,
 .contact__icon,
 .certif-modal__icon {
@@ -572,7 +572,6 @@ a.availability:hover .availability__cta::after,
 
 /* Onglets (compétences, projets, BTS, stage) */
 .tab-btn,
-.portfolio-hub__tab,
 .bts-tabs__button,
 .stage-tab {
   display: inline-flex;
@@ -589,12 +588,10 @@ a.availability:hover .availability__cta::after,
   border-radius: var(--radius-md);
 }
 .tab-btn:hover,
-.portfolio-hub__tab:hover,
 .bts-tabs__button:hover,
 .stage-tab:hover { color: var(--fg); }
 
 .tab-btn[aria-selected="true"],
-.portfolio-hub__tab--active,
 .bts-tabs__button--active,
 .stage-tab--active {
   color: var(--fg);
@@ -605,7 +602,6 @@ a.availability:hover .availability__cta::after,
 .tab-icon { width: 16px; height: 16px; flex-shrink: 0; }
 
 .tabs-nav,
-.portfolio-hub__tabs,
 .bts-tabs__buttons,
 .stage1__nav {
   display: flex;
@@ -615,7 +611,6 @@ a.availability:hover .availability__cta::after,
   border-bottom: 1px solid var(--line);
 }
 .tabs-nav::-webkit-scrollbar,
-.portfolio-hub__tabs::-webkit-scrollbar,
 .bts-tabs__buttons::-webkit-scrollbar,
 .stage1__nav::-webkit-scrollbar { display: none; }
 
@@ -902,8 +897,8 @@ a.availability:hover .availability__cta::after,
 
 .home__stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  max-width: 960px;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 760px;
   margin: 56px auto 0;
 }
 .home__stat { padding: 28px 20px; text-align: center; }
@@ -921,35 +916,6 @@ a.availability:hover .availability__cta::after,
 }
 .home__stat-value sup { font-size: .5em; vertical-align: super; }
 .home__stat-label { font-size: 13px; color: var(--muted); }
-
-/* Fond de l'accueil : Velvet Haze (canvas WebGL2 créé par assets/velvet-haze.js).
-   Le voile se fond dans le fond du site en bas de la section ; un voile sombre
-   au centre garde le titre et les boutons lisibles. */
-.velvet-haze {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
-}
-.velvet-haze__canvas { display: block; width: 100%; height: 100%; }
-.velvet-haze::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  /* À 88 % au moins sous le texte : le gris reste à 4,5:1 même sur la lumière la plus vive. */
-  background: radial-gradient(ellipse 62% 50% at 50% 46%, rgba(5,5,5,.9) 0%, rgba(5,5,5,.88) 50%, rgba(5,5,5,.5) 85%, rgba(5,5,5,.2) 100%);
-}
-@media (max-width: 768px) {
-  /* Le texte occupe toute la largeur : voile plus large. */
-  .velvet-haze::after {
-    background: radial-gradient(ellipse 95% 48% at 50% 46%, rgba(5,5,5,.9) 0%, rgba(5,5,5,.88) 60%, rgba(5,5,5,.55) 90%, rgba(5,5,5,.3) 100%);
-  }
-}
-.home.has-velvet-haze > :not(.velvet-haze) { position: relative; z-index: 1; }
-
 
 /* Bandeau défilant (décoratif) */
 .marquee {
@@ -1165,8 +1131,6 @@ a.availability:hover .availability__cta::after,
 .illus--head { margin-bottom: 64px; }
 .illus--head .section__subtitle { margin-bottom: 0; }
 
-.mission-illus { margin-bottom: 28px; }
-.mission-illus .portfolio-mission__hero { margin-bottom: 0; }
 .panel-illus { margin-bottom: 24px; }
 .panel-illus .panel-body > p { margin-bottom: 0; }
 
@@ -1644,44 +1608,213 @@ a.availability:hover .availability__cta::after,
 .certif-card__desc { font-size: 13.5px; line-height: 1.6; }
 .certif-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
 
-/* ── 11. PROJETS ─────────────────────────────────────────── */
-.portfolio-hub {
+/* ── 11. PROJETS : RÉALISATIONS PAR NIVEAUX ──────────────── */
+/* Un seul bloc (assets/portfolio.js) : ensembles › réalisations › détail,
+   fil d'Ariane et bouton Retour en haut. Sur grand écran, le bloc garde
+   une hauteur fixe qui tient dans la fenêtre : rien ne défile dedans. */
+.rx {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
-.portfolio-hub:hover { border-color: var(--line-hover); box-shadow: var(--shadow-md); }
-.portfolio-hub__tabs { padding: 14px 20px; }
+.rx:hover { border-color: var(--line-hover); box-shadow: var(--shadow-md); }
 
-.portfolio-mission { display: none; padding: 40px; }
-.portfolio-mission--active { display: block; }
-.portfolio-mission[hidden] { display: none; }
-
-.portfolio-mission__hero {
-  margin-bottom: 28px;
-  overflow: hidden;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+.rx__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
 }
-.portfolio-mission__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.portfolio-mission__intro img {
-  width: 100%;
-  max-height: 260px;
-  margin-bottom: 14px;
-  object-fit: cover;
+.rx__back {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--fg);
   background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition: color 200ms var(--ease), border-color 200ms var(--ease);
+}
+.rx__back:hover { color: var(--accent); border-color: var(--line-hover); }
+.rx__back[hidden] { display: none; }
+.rx__crumbs { min-width: 0; }
+.rx__crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13.5px; }
+.rx__crumbs li { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.rx__crumbs li + li::before { content: "›"; color: var(--muted); }
+.rx__crumbs button { padding: 4px 0; color: var(--muted); transition: color 200ms var(--ease); }
+.rx__crumbs button:hover { color: var(--accent); }
+.rx__crumbs [aria-current] { font-weight: 500; color: var(--fg); }
+.rx__hint { margin-left: auto; font-size: 13px; white-space: nowrap; }
+
+.rx__stage { position: relative; }
+.rx__view { padding: 28px; }
+.rx__view[hidden] { display: none; }
+.rx [tabindex="-1"]:focus { outline: none; }
+.rx__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Passage d'un niveau à l'autre : fondu et léger glissement (0,3 s).
+   --rx-shift est négatif au retour : le niveau arrive alors par la gauche. */
+.rx__view.is-entering { animation: rx-in 300ms var(--ease) both; }
+.rx__view.is-leaving {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  animation: rx-out 300ms var(--ease) both;
+}
+@keyframes rx-in { from { opacity: 0; transform: translateX(var(--rx-shift, 16px)); } }
+@keyframes rx-out { to { opacity: 0; transform: translateX(calc(var(--rx-shift, 16px) * -1)); } }
+
+/* Niveaux 1 et 2 : grandes cases cliquables */
+.rx-level1 { display: flex; flex-direction: column; justify-content: center; }
+.rx-groups,
+.rx-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rx-tile,
+.rx-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition: border-color 250ms var(--ease), transform 250ms var(--ease), box-shadow 250ms var(--ease);
+}
+.rx-tile:hover,
+.rx-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.rx-tile:focus-visible,
+.rx-card:focus-visible { outline-offset: 3px; }
+.rx-tile__media,
+.rx-card__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-hover);
+  border-bottom: 1px solid var(--line);
+}
+/* GSB : le contexte commun prend de la place, les vignettes sont plus basses */
+.rx-level2--context .rx-card__media { aspect-ratio: 2 / 1; }
+.rx-tile__media img,
+.rx-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+.rx-tile:hover img,
+.rx-card:hover img { transform: scale(1.03); }
+/* Logo GSB sur fond blanc : affiché en entier */
+.rx-tile__media--logo { background: #fff; }
+.rx-tile__media--logo img { object-fit: contain; padding: 12% 18%; }
+
+.rx-tile__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 22px 22px; }
+.rx-tile__kicker,
+.rx-card__label { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.rx-tile__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  color: var(--fg);
+}
+.rx-tile__meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.rx-tile__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.rx-tile__meta i { color: var(--muted); }
+.rx-tile__cta { margin-top: auto; padding-top: 4px; font-size: 13.5px; font-weight: 500; color: var(--fg); transition: color 200ms var(--ease); }
+.rx-tile:hover .rx-tile__cta { color: var(--accent); }
+
+.rx-card__body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 16px 18px 18px; }
+.rx-card__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fg);
+}
+.rx-card__date { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; font-size: 13px; color: var(--muted); }
+
+.rx__head { margin-bottom: 14px; }
+.rx__title { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.rx__meta { margin-top: 6px; font-size: 13.5px; }
+
+/* GSB : contexte commun sur une ligne, au-dessus des missions */
+.rx-context {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin-bottom: 14px;
+  padding: 12px 18px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.rx-context__label { grid-column: 1 / 3; align-self: center; font-size: 12.5px; font-weight: 500; }
+.rx-context > .button { grid-column: 3; grid-row: 1; justify-self: end; }
+.rx-context__title { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 13.5px; }
+.rx-context__title i { color: var(--muted); }
+.rx-context__item p { font-size: 13px; line-height: 1.55; }
+.rx-context .steps { gap: 4px; margin-top: 8px; }
+.rx-context .steps li { min-height: 0; padding: 4px 8px; font-size: 12.5px; background: var(--surface); }
+
+/* Niveau 3 : image à gauche, descriptif à droite */
+.rx-detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 28px; align-items: start; }
+.rx-detail__aside { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.rx-detail__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-hover);
   border-radius: var(--radius-lg);
   outline: 1px solid var(--line);
   outline-offset: -1px;
-  transform-origin: center top;
-  transition: transform 600ms var(--ease);
 }
-.portfolio-mission__hero:hover img { transform: scale(1.03); }
+.rx-detail__media img { width: 100%; height: 100%; object-fit: cover; }
+.rx-detail__head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.rx-detail__title { font-size: clamp(1.35rem, 2.2vw, 1.65rem); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+.rx-detail .portfolio-mission__grid { margin-bottom: 0; gap: 12px; }
+.rx-detail .portfolio-card { padding: 18px 20px; }
+.rx-detail .portfolio-card__title { margin-bottom: 10px; }
+.rx-detail .portfolio-card p { font-size: 13.5px; line-height: 1.55; }
+.rx-detail .portfolio-chips { gap: 6px; }
+.rx-detail .portfolio-chips li { padding: 7px 11px; font-size: 13px; line-height: 1.45; }
+.rx-detail .portfolio-done { gap: 7px; }
+.rx-detail .portfolio-done li { font-size: 13.5px; line-height: 1.45; }
+.rx-detail .steps { margin-top: 10px; }
+/* OPTI'MISTES : aperçu de topologie compact sous l'en-tête */
+.rx-detail .domain-card { min-height: 0; border-radius: var(--radius-lg); }
+.rx-detail .domain-card__head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 14px 18px 0; }
+.rx-detail .domain-card__title { font-size: .95rem; }
+.rx-detail .domain-card__visual { min-height: 0; padding: 6px 18px 12px; }
+.rx-detail .topo { max-height: 100px; }
 
 .portfolio-mission__label { font-size: 13px; color: var(--muted); }
-.portfolio-mission__title {
-  font-size: clamp(1.5rem, 3vw, 1.9rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -.025em;
-}
 .portfolio-mission__period { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 
 /* Statut du projet : le point accent signale un projet en développement. */
@@ -1753,33 +1886,63 @@ a.availability:hover .availability__cta::after,
 .portfolio-tech { display: flex; flex-wrap: wrap; gap: 6px; }
 .portfolio-mission__docs { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* Groupes de réalisations : un titre numéroté par groupe (même gabarit que la veille) */
-.portfolio-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 16px;
-  margin-bottom: 20px;
-}
-.portfolio-hub + .portfolio-group { margin-top: 72px; }
-.portfolio-group__num { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
-.portfolio-group__title { font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
-.portfolio-group__meta { flex-basis: 100%; font-size: 13.5px; }
-
-/* Contexte commun d'un groupe (GSB), au-dessus des onglets de missions */
-.portfolio-context { padding: 32px 40px 28px; border-bottom: 1px solid var(--line); }
-.portfolio-context__label { margin-bottom: 16px; font-size: 13px; font-weight: 500; color: var(--muted); }
-.portfolio-context .portfolio-mission__grid { margin-bottom: 20px; }
-.portfolio-card--wide { grid-column: 1 / -1; }
-
-/* Document pas encore disponible */
+/* Document pas encore disponible : texte secondaire et bordure en pointillés
+   (pas d'opacité réduite, pour garder un contraste d'au moins 4,5:1) */
 .button--disabled,
-.button--disabled:hover { color: var(--muted); cursor: default; opacity: .65; transform: none; translate: none; }
+.button--disabled:hover { color: var(--muted); background: transparent; border-style: dashed; box-shadow: none; cursor: default; transform: none; translate: none; }
 .button--disabled::after { content: none; }
 
+/* Grand écran : bloc de hauteur fixe, chaque niveau tient dedans */
+@media (min-width: 1200px) and (min-height: 700px) {
+  .rx { height: clamp(620px, calc(100vh - 128px), 720px); }
+  .rx__stage { flex: 1; min-height: 0; }
+  .rx__view { height: 100%; overflow-y: auto; }
+  /* Niveaux 1 et 2 : contenu centré verticalement dans le bloc */
+  .rx-level1,
+  .rx-level2 { display: flex; flex-direction: column; justify-content: safe center; }
+}
+
+@media (max-width: 1024px) {
+  .rx__hint { display: none; }
+  .rx-groups,
+  .rx-items { grid-template-columns: 1fr; gap: 12px; }
+  .rx-tile,
+  .rx-card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .rx-tile__media,
+  .rx-card__media { aspect-ratio: auto; height: 100%; min-height: 128px; border-right: 1px solid var(--line); border-bottom: 0; }
+  .rx-context { grid-template-columns: 1fr; }
+  .rx-context__label { grid-column: 1; }
+  .rx-context > .button { grid-column: 1; grid-row: auto; justify-self: start; }
+  .rx-detail { grid-template-columns: 1fr; }
+  .rx-detail__media { aspect-ratio: 16 / 9; }
+  .rx-tile__media--logo img { padding: 10%; }
+}
+
+/* Tablette : image et en-tête de la réalisation côte à côte */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .rx-detail__aside { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 14px 24px; }
+  .rx-detail__media { grid-row: span 2; aspect-ratio: 16 / 10; }
+  .rx-detail__aside > :not(.rx-detail__media) { grid-column: 2; }
+  .rx-detail__aside > .domain-figure { grid-column: 1 / -1; }
+}
+
 @media (max-width: 768px) {
-  .portfolio-hub + .portfolio-group { margin-top: 56px; }
-  .portfolio-context { padding: 24px 20px; }
+  .rx__bar { gap: 10px; min-height: 56px; padding: 10px 14px; }
+  .rx__view { padding: 18px 16px 22px; }
+  .rx-tile__body { gap: 6px; padding: 14px 16px; }
+  .rx-tile__title { font-size: 1rem; }
+  .rx-tile__meta > span { min-height: 26px; padding: 0 8px; font-size: 12px; }
+  .rx-tile__cta { display: none; }
+  .rx-card__body { gap: 4px; padding: 12px 14px; }
+  .rx-card__title { font-size: .95rem; }
+  .rx-card__date { font-size: 12.5px; }
+  .rx-context { padding: 14px 16px 16px; }
+  .rx-detail { gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx__view.is-entering,
+  .rx__view.is-leaving { animation: none; }
 }
 
 /* ── 12. BTS SIO ─────────────────────────────────────────── */
@@ -1975,12 +2138,6 @@ a.availability:hover .availability__cta::after,
 .stage-deliv-card__date { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
 .stage-deliv-card__files { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.stage-soon { display: flex; align-items: center; gap: 24px; padding: 28px 32px; }
-.stage-soon__icon { width: 56px; height: 56px; font-size: 1.5rem; }
-.stage-soon__badge { display: inline-block; margin-bottom: 6px; font-size: 12.5px; color: var(--muted); }
-.stage-soon__title { margin-bottom: 6px; font-size: 1.25rem; }
-.stage-soon p { font-size: 14px; line-height: 1.6; }
-
 /* Stage 1 — L'entreprise : texte court et petite galerie (clic = agrandir) */
 .stage-company {
   display: grid;
@@ -2004,6 +2161,8 @@ a.availability:hover .availability__cta::after,
   transition: opacity 200ms var(--ease);
 }
 .stage-gallery__item img:hover { opacity: .85; }
+.stage-gallery__item:first-child { grid-column: 1 / -1; }
+.stage-gallery__item:first-child img { aspect-ratio: 16 / 9; object-position: 50% 40%; }
 .stage-gallery__item figcaption { margin-top: 8px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 
 /* Stage 2 — en cours de recherche : trois rubriques */
@@ -2539,6 +2698,8 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
 @keyframes rise {
   from { opacity: 0; transform: translateY(12px); }
 }
+/* Réalisations : chaque niveau a déjà son propre fondu (section 11). */
+.anim .rx.reveal.revealed .cascade { animation: none; }
 
 /* Accueil : le titre monte mot par mot, puis le reste arrive en cascade */
 .anim .home__social,
@@ -2632,7 +2793,6 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
 .stage-mission__icon,
 .stage-skill__icon,
 .stage-deliv-card__icon,
-.stage-soon__icon,
 .veille-tool i,
 .veille-trend__icon,
 .contact__icon,
@@ -2656,7 +2816,6 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   .stage-mission:hover .stage-mission__icon,
   .stage-skill:hover .stage-skill__icon,
   .stage-deliv-card:hover .stage-deliv-card__icon,
-  .stage-soon:hover .stage-soon__icon,
   .veille-tool:hover i,
   .veille-trend:hover .veille-trend__icon,
   .contact__information:hover .contact__icon,
@@ -2689,7 +2848,6 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   .hl-flyerfx__cta,
   .stage-deliv-file,
   .tab-btn,
-  .portfolio-hub__tab,
   .bts-tabs__button,
   .stage-tab,
   .veille-nav__link { min-height: 44px; }
@@ -2697,12 +2855,10 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   /* Home */
   .home.section { padding-top: 120px; }
   .home__description { font-size: 16px; }
-  .home__stats { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
-  .home__stat + .home__stat { border-left: 0; }
-  .home__stat:nth-child(even) { border-left: 1px solid var(--line); }
-  .home__stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .home__stat { padding: 22px 12px; }
-  .home__stat-value { font-size: 2rem; }
+  .home__stats { margin-top: 40px; }
+  .home__stat { padding: 20px 8px; }
+  .home__stat-value { font-size: 1.75rem; }
+  .home__stat-label { font-size: 12px; }
   .marquee { margin-top: 56px; padding: 18px 0; }
   .marquee__track span { gap: 32px; padding-right: 32px; font-size: 14px; }
 
@@ -2752,8 +2908,6 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   .certif-slider__nav--next { right: 4px; }
 
   /* Projets */
-  .portfolio-hub__tabs { padding: 12px 14px; }
-  .portfolio-mission { padding: 24px 20px; }
   .portfolio-card { padding: 20px; }
 
   /* BTS */
@@ -2773,7 +2927,6 @@ textarea.contact__input { min-height: 160px; resize: vertical; }
   .stage-missions,
   .stage-skills-grid { grid-template-columns: 1fr; }
   .stage-deliverables__grid { grid-template-columns: 1fr; }
-  .stage-soon { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 20px; }
 
   /* Veille */
   .veille-nav { margin-bottom: 36px; }

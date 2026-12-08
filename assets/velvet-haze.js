@@ -1,15 +1,16 @@
 /* ============================================================
-   VELVET HAZE — fond animé de la section d'accueil
+   VELVET HAZE — fond fixe de tout le site
    Conversion en JavaScript du composant React « Velvet Haze » :
-   un voile de lumière flou (argent, violet, braise) sur un film
-   noir, des plis de soie qui respirent et un grain argentique.
-   Mêmes shaders WebGL2, mêmes paramètres et presets que l'original.
-   La souris tire la soie et repousse l'ombre ; un clic envoie une onde.
+   un voile de lumière flou sur un film sombre, des plis de soie qui
+   respirent et un grain argentique. Mêmes shaders WebGL2, mêmes
+   paramètres et presets que l'original ; le site le règle ici en
+   gris anthracite presque uni (exposition et bloom bas).
+   La souris promène une lumière douce, un clic envoie une onde.
 
-   · le canvas est placé derrière le contenu de [data-velvet-haze]
-   · pause dès que l'accueil n'est plus visible (ou l'onglet caché)
+   · calque position:fixed sous tout le contenu (z-index -1)
+   · pause dès que l'onglet est caché
    · prefers-reduced-motion : une seule image fixe
-   · sans WebGL2 : dégradé CSS de secours aux mêmes couleurs
+   · sans WebGL2 : dégradé CSS de secours, même gris
    ============================================================ */
 
 (function () {
@@ -18,11 +19,27 @@
   /* ▼ Preset du fond (velvet, chrome, rose, aqua ou ember) — à changer ici. */
   var PRESET = 'chrome';
 
-  var MAX_DPR = 1.5;        // le grain est par pixel : inutile d'aller au-delà
-  var INTERACTIVE = true;   // la souris tire la soie, un clic envoie une onde
+  /* Réglages propres au site, appliqués par-dessus le preset :
+     un gris anthracite presque uni, sans violet ni orange. */
+  var SITE = {
+    inkColor: '#1c1c1c',     // le fond lui-même (même valeur que --bg dans le CSS)
+    shadowColor: '#171717',
+    exposure: 0.06,          // voile argenté à peine visible
+    bloom: 0.03,             // pas de couleur en haut à droite
+    ember: 0.05,
+    shadow: 0.8,
+    vignette: 0.3,
+    grain: 0.035,
+    lens: 0.45,
+    reach: 0.4
+  };
 
-  var root = document.querySelector('[data-velvet-haze]');
-  if (!root) return;
+  var MAX_DPR = 1.5;        // le grain est par pixel : inutile d'aller au-delà
+  var MAX_DPR_MOBILE = 1;   // petits écrans et écrans tactiles
+  var MAX_FPS = 30;         // la soie bouge lentement : 30 images/s suffisent
+  var INTERACTIVE = true;   // la souris promène la lumière, un clic envoie une onde
+
+  if (!document.body) return;
 
   /* ─────────── Paramètres (identiques au composant d'origine) ─────────── */
   var HAZE_DEFAULTS = {
@@ -84,7 +101,7 @@
     }
   };
 
-  var P = Object.assign({}, HAZE_DEFAULTS, HAZE_PRESETS[PRESET] || {});
+  var P = Object.assign({}, HAZE_DEFAULTS, HAZE_PRESETS[PRESET] || {}, SITE);
 
   var MAX_RIPPLES = 4;
 
@@ -273,30 +290,33 @@ void main(){
     return [Math.min(Math.max(x, 0.08), 0.92), Math.min(Math.max(y, 0.08), 0.92)];
   }
 
-  /* ─────────── Calque : canvas derrière le contenu de l'accueil ─────────── */
+  /* ─────────── Calque fixe, sous tout le contenu ─────────── */
   var layer = document.createElement('div');
   layer.className = 'velvet-haze';
   layer.setAttribute('aria-hidden', 'true');
-  layer.style.backgroundColor = P.inkColor;
+  layer.style.cssText = 'position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background-color:' + P.inkColor;
   var canvas = document.createElement('canvas');
   canvas.className = 'velvet-haze__canvas';
+  canvas.style.cssText = 'display:block;width:100%;height:100%';
   layer.appendChild(canvas);
-  root.insertBefore(layer, root.firstChild);
-  root.classList.add('has-velvet-haze');
+  document.body.insertBefore(layer, document.body.firstChild);
 
   var failed = false;
 
-  /* Sans WebGL2 : une image fixe de la même lumière vaut mieux qu'un fond noir. */
+  /* Sans WebGL2 : la même lumière douce, figée, en dégradé CSS. */
   function fallback() {
     failed = true;
     if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     layer.classList.add('velvet-haze--still');
+    var s = hexToRgb(P.silverColor).map(function (c) { return Math.round(c * 255); }).join(',');
+    var a = Math.min(Math.max(P.exposure, 0), 0.12).toFixed(3);
     layer.style.background =
-      'radial-gradient(40% 30% at 74% 0%, ' + P.violetColor + ' 0%, transparent 70%),' +
-      'linear-gradient(160deg, transparent 52%, ' + P.shadowColor + ' 70%),' +
-      'radial-gradient(60% 50% at 34% 26%, ' + P.silverColor + ' 0%, ' + P.lavenderColor + ' 30%, transparent 72%),' +
+      'radial-gradient(60% 50% at ' + P.lightX * 100 + '% ' + P.lightY * 100 + '%, rgba(' + s + ',' + a + ') 0%, transparent 72%),' +
+      'linear-gradient(160deg, transparent 50%, ' + P.shadowColor + ' 85%),' +
       P.inkColor;
   }
+
+  var small = window.matchMedia('(max-width: 768px), (pointer: coarse)');
 
   /* Monte WebGL et la boucle ; renvoie la fonction qui libère tout. */
   function setup(reduced) {
@@ -304,7 +324,7 @@ void main(){
       antialias: false,
       alpha: false,
       depth: false,
-      powerPreference: 'high-performance'
+      powerPreference: 'low-power'
     });
     if (!gl) { fallback(); return null; }
 
@@ -348,11 +368,12 @@ void main(){
     };
     var vao = gl.createVertexArray();
 
-    /* ── taille : d'après le bloc, pas la fenêtre ── */
+    /* ── taille : celle de la fenêtre ── */
     var cssW = 1;
     var cssH = 1;
     function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, Math.max(MAX_DPR, 0.5));
+      var cap = small.matches ? MAX_DPR_MOBILE : MAX_DPR;
+      var dpr = Math.min(window.devicePixelRatio || 1, Math.max(cap, 0.5));
       cssW = Math.max(canvas.clientWidth, 1);
       cssH = Math.max(canvas.clientHeight, 1);
       var w = Math.floor(cssW * dpr);
@@ -385,10 +406,9 @@ void main(){
     var rippleNext = 0;
 
     function toUv(e) {
-      var r = canvas.getBoundingClientRect();
       return [
-        Math.min(Math.max((e.clientX - r.left) / Math.max(r.width, 1), 0), 1),
-        Math.min(Math.max((e.clientY - r.top) / Math.max(r.height, 1), 0), 1)
+        Math.min(Math.max(e.clientX / Math.max(cssW, 1), 0), 1),
+        Math.min(Math.max(e.clientY / Math.max(cssH, 1), 0), 1)
       ];
     }
     function onMove(e) {
@@ -402,7 +422,7 @@ void main(){
     function onLeave() { inside = false; }
     function onDown(e) {
       if (!INTERACTIVE || e.button > 0) return;
-      // Les boutons et liens de l'accueil gardent leurs clics.
+      // Les liens, boutons et champs gardent leurs clics pour eux.
       if (e.target && e.target.closest && e.target.closest('a,button,input,textarea,select,label,[role=button]')) return;
       var p = toUv(e);
       targetX = p[0];
@@ -414,10 +434,11 @@ void main(){
       rippleNext = (rippleNext + 1) % MAX_RIPPLES;
     }
 
-    root.addEventListener('pointermove', onMove);
-    root.addEventListener('pointerdown', onDown);
-    root.addEventListener('pointerleave', onLeave);
-    root.addEventListener('pointercancel', onLeave);
+    var html = document.documentElement;
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onDown, { passive: true });
+    html.addEventListener('pointerleave', onLeave);
+    window.addEventListener('blur', onLeave);
 
     var raf = 0;
     function onLost(e) {
@@ -476,26 +497,24 @@ void main(){
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
-    /* ── boucle, en pause dès que personne ne la voit ── */
-    var visible = true;
-    function frame() {
+    /* ── boucle à 30 images/s, en pause quand l'onglet est caché ── */
+    var lastPaint = 0;
+    function frame(now) {
       raf = 0;
-      paint();
-      if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+      if (now - lastPaint >= 1000 / MAX_FPS - 2) {
+        lastPaint = now;
+        paint();
+      }
+      if (!document.hidden) raf = requestAnimationFrame(frame);
     }
     function wake() {
-      if (!reduced && !raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
+      if (!reduced && !raf && !document.hidden) raf = requestAnimationFrame(frame);
     }
-    var io = new IntersectionObserver(function (entries) {
-      visible = entries.some(function (e) { return e.isIntersecting; });
-      wake();
-    });
-    io.observe(root);
     document.addEventListener('visibilitychange', wake);
 
     resize();
-    var observer = new ResizeObserver(resize);
-    observer.observe(canvas);
+    window.addEventListener('resize', resize);
+    if (small.addEventListener) small.addEventListener('change', resize);
 
     // Une image avant le premier rAF : jamais de canvas vide à l'affichage.
     paint();
@@ -503,13 +522,14 @@ void main(){
 
     return function teardown() {
       cancelAnimationFrame(raf);
-      observer.disconnect();
-      io.disconnect();
+      raf = 0;
       document.removeEventListener('visibilitychange', wake);
-      root.removeEventListener('pointermove', onMove);
-      root.removeEventListener('pointerdown', onDown);
-      root.removeEventListener('pointerleave', onLeave);
-      root.removeEventListener('pointercancel', onLeave);
+      window.removeEventListener('resize', resize);
+      if (small.removeEventListener) small.removeEventListener('change', resize);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerdown', onDown);
+      html.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('blur', onLeave);
       canvas.removeEventListener('webglcontextlost', onLost);
       gl.deleteVertexArray(vao);
       gl.deleteProgram(program);
@@ -523,7 +543,6 @@ void main(){
   function start() {
     if (teardown) { teardown(); teardown = null; }
     if (failed) return;
-    if (!('IntersectionObserver' in window) || !('ResizeObserver' in window)) { fallback(); return; }
     teardown = setup(motion.matches);
   }
 

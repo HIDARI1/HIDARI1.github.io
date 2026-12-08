@@ -2,15 +2,15 @@
    PAGE D'INTRODUCTION (index.html)
    Reprise fidèle d'un modèle sous licence MIT (voir
    licenses/portfolio-introduction-LICENSE.txt) : même disposition,
-   mêmes animations et mêmes temps. Seule la DA change (fond noir,
-   accent, fond flouté, police du site). Les animations de position
+   mêmes animations et mêmes temps. Seule la DA change (fond gris anthracite,
+   accent, fond Velvet Haze, police du site). Les animations de position
    du modèle sont rendues en transform, à l'identique.
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;800&display=swap');
 
 :root {
-  --bg: #050505;
+  --bg: #1c1c1c;
   --fg: #ededed;
   --accent: #efb5a3;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", system-ui, sans-serif;

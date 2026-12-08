@@ -42,7 +42,6 @@
 
     <!-- Design 2025 — feuille principale -->
     <link rel="stylesheet" href="assets/design2025.css" />
-    <link rel="stylesheet" href="assets/ambient.css" />
 
     <!-- Icons : Unicons (UI) + Font Awesome free CDN (brand logos) -->
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
@@ -128,7 +127,7 @@
     <main class="main">
 
       <!--================== Section Home ==================-->
-      <section class="home section" id="home" data-velvet-haze>
+      <section class="home section" id="home">
         <div class="home__container container">
           <div class="home__content">
             <div class="home__data">
@@ -195,10 +194,6 @@
             <div class="home__stat">
               <span class="home__stat-value">10</span>
               <span class="home__stat-label">Certifications</span>
-            </div>
-            <div class="home__stat">
-              <span class="home__stat-value">3</span>
-              <span class="home__stat-label">Projets PPE2</span>
             </div>
             <div class="home__stat">
               <span class="home__stat-value">2<sup>e</sup></span>
@@ -865,539 +860,647 @@
           <span class="section__subtitle">Ateliers professionnels, TP et projets réalisés en BTS SIO SISR</span>
         </div>
 
-        <div class="portfolio-group container" id="realisations-bts1">
-          <span class="portfolio-group__num">01</span>
-          <h3 class="portfolio-group__title">Atelier professionnel — BTS 1<sup>re</sup> année (Soccer78)</h3>
-          <p class="portfolio-group__meta">2025-2026 · contexte Soccer78 · 3 missions</p>
-        </div>
-        <div class="portfolio-hub container reveal" id="portfolioHub">
-          <nav class="portfolio-hub__tabs" aria-label="Choisir une mission Soccer78">
-            <button type="button" class="portfolio-hub__tab portfolio-hub__tab--active" data-mission="1" aria-selected="true">Mission 1</button>
-            <button type="button" class="portfolio-hub__tab" data-mission="2" aria-selected="false">Mission 2</button>
-            <button type="button" class="portfolio-hub__tab" data-mission="3" aria-selected="false">Mission 3</button>
-          </nav>
-
-          <!-- Mission 1 -->
-          <article class="portfolio-mission portfolio-mission--active" data-mission-panel="1">
-            <div class="portfolio-mission__hero">
-              <div class="portfolio-mission__intro">
-                <img src="assets/img/Mission1.png" alt="Projet Soccer78 — Mission 1 : installation du système d'information" class="portfolio__img" loading="lazy" />
-                <span class="portfolio-mission__label">Mission 1 · Soccer78</span>
-                <h3 class="portfolio-mission__title">Installation du système d'information</h3>
-                <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 15 jan. – 29 jan. 2026</p>
-              </div>
-            </div>
-            <div class="portfolio-mission__grid">
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
-                <p>Projet PPE2 réalisé en <strong>équipe</strong>, dans un environnement de test sous <strong>VMware</strong>.</p>
-                <ol class="steps">
-                  <li>Installation du serveur</li>
-                  <li>Réseau et DHCP</li>
-                  <li>Ajout des clients</li>
-                  <li>RustDesk pour la prise en main à distance</li>
-                </ol>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
-                <ul class="portfolio-chips">
-                  <li>Mettre en place un environnement Linux</li>
-                  <li>Assurer la communication réseau</li>
-                  <li>Permettre la prise en main à distance</li>
-                </ul>
-              </section>
-              <section class="portfolio-card portfolio-card--highlight">
-                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
-                <ul class="portfolio-done">
-                  <li>Installation d'une VM Ubuntu</li>
-                  <li>Configuration réseau en DHCP</li>
-                  <li>Installation et configuration de RustDesk</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
-                <div class="portfolio-tech">
-                  <span>Windows Server</span><span>Ubuntu</span><span>VMware</span><span>DHCP</span><span>RustDesk</span>
-                </div>
-              </section>
-            </div>
-            <div class="portfolio-mission__docs">
-              <a href="assets/docs/ex-Mission1.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Énoncé <i class="uil uil-file-alt button__icon" aria-hidden="true"></i></a>
-              <a href="assets/docs/cr-Mission1.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
-            </div>
-          </article>
-
-          <!-- Mission 2 -->
-          <article class="portfolio-mission" data-mission-panel="2" hidden>
-            <div class="portfolio-mission__hero">
-              <div class="portfolio-mission__intro">
-                <img src="assets/img/Mission2.png" alt="Projet Soccer78 — Mission 2 : évolution réseau, Active Directory et impression" class="portfolio__img" loading="lazy" />
-                <span class="portfolio-mission__label">Mission 2 · Soccer78</span>
-                <h3 class="portfolio-mission__title">Évolution réseau, AD & impression</h3>
-                <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 05 Fév. – 12 Mars. 2026</p>
-              </div>
-            </div>
-            <div class="portfolio-mission__grid">
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
-                <p>Suite du projet : des <strong>tests</strong> et l'intégration des <strong>équipements réseau</strong>.</p>
-                <ol class="steps">
-                  <li>Configuration du switch Aruba</li>
-                  <li>Accès sécurisé en SSH</li>
-                  <li>Sauvegarde des configurations</li>
-                </ol>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
-                <ul class="portfolio-chips">
-                  <li>Administrer un switch réseau</li>
-                  <li>Sécuriser l'accès distant</li>
-                  <li>Sauvegarder la configuration du switch</li>
-                </ul>
-              </section>
-              <section class="portfolio-card portfolio-card--highlight">
-                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
-                <ul class="portfolio-done">
-                  <li>Réinitialisation du switch Aruba</li>
-                  <li>Activation des ports réseau</li>
-                  <li>Sauvegarde de configuration via TFTP</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
-                <div class="portfolio-tech">
-                  <span>Switch Aruba 2530-8G</span><span>TFTP / TFTPD64</span><span>PuTTY</span><span>SSH</span>
-                </div>
-              </section>
-            </div>
-            <div class="portfolio-mission__docs">
-              <a href="assets/docs/ex-Mission2.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Énoncé <i class="uil uil-file-alt button__icon" aria-hidden="true"></i></a>
-              <a href="assets/docs/cr-Mission2.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
-            </div>
-          </article>
-
-          <!-- Mission 3 -->
-          <article class="portfolio-mission" data-mission-panel="3" hidden>
-            <div class="portfolio-mission__hero">
-              <div class="portfolio-mission__intro">
-                <img src="assets/img/Mission3.jpg" alt="Projet Soccer78 — Mission 3 : sécurisation et services réseau" class="portfolio__img" loading="lazy" />
-                <span class="portfolio-mission__label">Mission 3 · Soccer78</span>
-                <h3 class="portfolio-mission__title">Sécurisation & services réseau</h3>
-                <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 19 Mars. – 16 Avr. 2026</p>
-              </div>
-            </div>
-            <div class="portfolio-mission__grid">
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
-                <p>Phase de <strong>finalisation et d'administration</strong> de l'infrastructure.</p>
-                <ol class="steps">
-                  <li>Déploiement de GLPI</li>
-                  <li>Liaison avec l'Active Directory</li>
-                  <li>Serveur NTP</li>
-                  <li>Amélioration des services réseau</li>
-                </ol>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
-                <ul class="portfolio-chips">
-                  <li>Déployer une solution de ticketing</li>
-                  <li>Authentifier les utilisateurs du domaine</li>
-                  <li>Synchroniser l'heure du réseau</li>
-                </ul>
-              </section>
-              <section class="portfolio-card portfolio-card--highlight">
-                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
-                <ul class="portfolio-done">
-                  <li>Installation de GLPI</li>
-                  <li>Liaison LDAP avec Active Directory</li>
-                  <li>Mise en place d'un serveur NTP avec Chrony</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
-                <div class="portfolio-tech">
-                  <span>Debian 13</span><span>GLPI</span><span>Chrony</span><span>Active Directory</span>
-                </div>
-              </section>
-            </div>
-            <div class="portfolio-mission__docs">
-              <a href="assets/docs/ex-Mission3.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Énoncé <i class="uil uil-file-alt button__icon" aria-hidden="true"></i></a>
-              <a href="assets/docs/cr-Mission3.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
-            </div>
-          </article>
-
-        </div><!-- /.portfolio-hub -->
-
-        <div class="portfolio-group container" id="realisations-bts2">
-          <span class="portfolio-group__num">02</span>
-          <h3 class="portfolio-group__title">Atelier professionnel — BTS 2<sup>e</sup> année (GSB)</h3>
-          <p class="portfolio-group__meta">2026-2027 · contexte GSB · 3 missions</p>
-        </div>
-        <div class="portfolio-hub container reveal">
-          <div class="portfolio-context">
-            <p class="portfolio-context__label">Contexte commun aux trois missions</p>
-            <div class="portfolio-mission__grid">
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-building" aria-hidden="true"></i> Contexte</h4>
-                <p>Le laboratoire pharmaceutique <strong>Galaxy Swiss Bourdin (GSB)</strong>, né d'une fusion, veut moderniser le suivi de ses <strong>480 visiteurs médicaux</strong>, notamment avec une application web de gestion des frais.</p>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectif général</h4>
-                <p>Mettre en place l'infrastructure complète de l'entreprise sur <strong>Proxmox</strong>, avec un pare-feu <strong>pfSense</strong> qui sépare le LAN (VLAN 37), les postes nomades (VLAN 38) et une DMZ. Domaine : <strong>gsb2.intra</strong>.</p>
-              </section>
-              <section class="portfolio-card portfolio-card--wide">
-                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
-                <p>Groupe de <strong>3</strong>, chacun sur une partie :</p>
-                <ul class="steps steps--tags">
-                  <li>Pare-feu et réseau</li>
-                  <li>Windows Server et Active Directory</li>
-                  <li><strong>Ma partie</strong> : Proxmox, DMZ, serveurs Debian et switch</li>
-                </ul>
-              </section>
-            </div>
-            <div class="portfolio-mission__docs">
-              <a href="assets/docs/gsb-presentation-domaine.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Présentation du contexte GSB <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
-            </div>
+        <!-- Navigation par niveaux : groupes › réalisations › détail. Ancre : #realisations/bts2/mission1 -->
+        <div class="rx container reveal" id="realisations" data-rx>
+          <div class="rx__bar">
+            <button type="button" class="rx__back" data-rx-back hidden><span aria-hidden="true">←</span> Retour</button>
+            <nav class="rx__crumbs" aria-label="Fil d'Ariane des réalisations">
+              <ol data-rx-crumbs>
+                <li><span aria-current="location">Réalisations</span></li>
+              </ol>
+            </nav>
+            <p class="rx__hint" data-rx-hint>3 ensembles · 9 réalisations</p>
           </div>
 
-          <nav class="portfolio-hub__tabs" aria-label="Choisir une mission GSB">
-            <button type="button" class="portfolio-hub__tab portfolio-hub__tab--active" data-mission="1" aria-selected="true">Mission 1</button>
-            <button type="button" class="portfolio-hub__tab" data-mission="2" aria-selected="false">Mission 2</button>
-            <button type="button" class="portfolio-hub__tab" data-mission="3" aria-selected="false">Mission 3</button>
-          </nav>
-
-          <!-- Mission 1 · GSB -->
-          <article class="portfolio-mission portfolio-mission--active" data-mission-panel="1">
-            <div class="portfolio-mission__hero">
-              <div class="portfolio-mission__intro">
-                <span class="portfolio-mission__label">Mission 1 · GSB</span>
-                <h3 class="portfolio-mission__title">DMZ, serveur web et switch</h3>
-                <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 3 sept. – 17 sept. 2026</p>
+          <div class="rx__stage" data-rx-stage>
+            <!-- Niveau 1 : les trois ensembles -->
+            <div class="rx__view rx-level1" data-rx-view="" data-rx-crumb="Réalisations">
+              <h3 class="rx__sr" tabindex="-1">Choisir un ensemble de réalisations</h3>
+              <div class="rx-groups">
+                <button type="button" class="rx-tile" data-rx-to="bts1">
+                  <span class="rx-tile__media"><img src="assets/img/Mission1.png" alt="" width="686" height="386" loading="lazy" /></span>
+                  <span class="rx-tile__body">
+                    <span class="rx-tile__kicker">01 · Soccer78</span>
+                    <span class="rx-tile__title">Atelier professionnel — BTS 1<sup>re</sup> année</span>
+                    <span class="rx-tile__meta"><span><i class="uil uil-calendar-alt" aria-hidden="true"></i> 2025-2026</span><span>3 missions</span></span>
+                    <span class="rx-tile__cta">Voir les réalisations <span aria-hidden="true">→</span></span>
+                  </span>
+                </button>
+                <button type="button" class="rx-tile" data-rx-to="bts2">
+                  <span class="rx-tile__media rx-tile__media--logo"><img src="assets/img/gsb.webp" alt="" width="270" height="147" loading="lazy" /></span>
+                  <span class="rx-tile__body">
+                    <span class="rx-tile__kicker">02 · GSB</span>
+                    <span class="rx-tile__title">Atelier professionnel — BTS 2<sup>e</sup> année</span>
+                    <span class="rx-tile__meta"><span><i class="uil uil-calendar-alt" aria-hidden="true"></i> 2026-2027</span><span>3 missions</span></span>
+                    <span class="rx-tile__cta">Voir les réalisations <span aria-hidden="true">→</span></span>
+                  </span>
+                </button>
+                <button type="button" class="rx-tile" data-rx-to="tp">
+                  <span class="rx-tile__media"><img src="assets/img/tp-mitm.webp" alt="" width="1600" height="900" loading="lazy" /></span>
+                  <span class="rx-tile__body">
+                    <span class="rx-tile__kicker">03 · Formation</span>
+                    <span class="rx-tile__title">TP et projets en formation</span>
+                    <span class="rx-tile__meta"><span><i class="uil uil-calendar-alt" aria-hidden="true"></i> 2026</span><span>3 réalisations</span></span>
+                    <span class="rx-tile__cta">Voir les réalisations <span aria-hidden="true">→</span></span>
+                  </span>
+                </button>
               </div>
             </div>
-            <div class="portfolio-mission__grid">
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
-                <p>Ma partie de l'infrastructure : <strong>Proxmox, DMZ, serveurs Debian et switch</strong>. Règles de pare-feu de la DMZ réalisées <strong>avec un coéquipier</strong>.</p>
-                <ol class="steps">
-                  <li>Réseau DMZ sur Proxmox</li>
-                  <li>Serveur web LAMP</li>
-                  <li>Règles pfSense</li>
-                  <li>VLAN du switch</li>
-                  <li>Sauvegarde TFTP</li>
-                </ol>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
-                <ul class="portfolio-chips">
-                  <li>Créer une DMZ séparée du LAN</li>
-                  <li>Héberger le serveur web dans la DMZ</li>
-                  <li>Segmenter le réseau en VLAN sur le switch</li>
-                </ul>
-              </section>
-              <section class="portfolio-card portfolio-card--highlight">
-                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
-                <ul class="portfolio-done">
-                  <li>Création du réseau DMZ sur Proxmox (bridge vmbr3)</li>
-                  <li>Serveur web Debian 13 + LAMP dans la DMZ (192.168.39.10)</li>
-                  <li>Règles de pare-feu de la DMZ sur pfSense, avec un coéquipier</li>
-                  <li>VLAN du switch HP 2530-24G (ports untagged 37/38, lien tagged 37/38/100)</li>
-                  <li>Sauvegarde de la configuration du switch par TFTP vers le Windows Server</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
-                <div class="portfolio-tech">
-                  <span>Proxmox VE</span><span>Debian 13</span><span>Apache</span><span>MariaDB</span><span>PHP</span><span>pfSense</span><span>Switch HP 2530-24G</span><span>Tftpd32</span>
-                </div>
-              </section>
-            </div>
-            <div class="portfolio-mission__docs">
-              <a href="assets/docs/cr-gsb-mission1.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
-            </div>
-          </article>
 
-          <!-- Mission 2 · GSB -->
-          <article class="portfolio-mission" data-mission-panel="2" hidden>
-            <div class="portfolio-mission__hero">
-              <div class="portfolio-mission__intro">
-                <span class="portfolio-mission__label">Mission 2 · GSB</span>
-                <h3 class="portfolio-mission__title">Serveur d'application en RAID 1</h3>
-                <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Oct. – nov. 2026</p>
+            <!-- Niveau 2 : Atelier BTS 1 -->
+            <div class="rx__view rx-level2" data-rx-view="bts1" data-rx-crumb="Atelier BTS 1" hidden>
+              <div class="rx__head">
+                <h3 class="rx__title" tabindex="-1">Atelier professionnel — BTS 1<sup>re</sup> année (Soccer78)</h3>
+                <p class="rx__meta">2025-2026 · contexte Soccer78 · 3 missions</p>
+              </div>
+              <div class="rx-items">
+                <button type="button" class="rx-card" data-rx-to="bts1/mission1">
+                  <span class="rx-card__media"><img src="assets/img/Mission1.png" alt="" width="686" height="386" loading="lazy" /></span>
+                  <span class="rx-card__body">
+                    <span class="rx-card__label">Mission 1 · Soccer78</span>
+                    <span class="rx-card__title">Installation du système d'information</span>
+                    <span class="rx-card__date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 15 jan. – 29 jan. 2026</span>
+                  </span>
+                </button>
+                <button type="button" class="rx-card" data-rx-to="bts1/mission2">
+                  <span class="rx-card__media"><img src="assets/img/Mission2.png" alt="" width="1571" height="1001" loading="lazy" /></span>
+                  <span class="rx-card__body">
+                    <span class="rx-card__label">Mission 2 · Soccer78</span>
+                    <span class="rx-card__title">Évolution réseau, AD & impression</span>
+                    <span class="rx-card__date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 05 Fév. – 12 Mars. 2026</span>
+                  </span>
+                </button>
+                <button type="button" class="rx-card" data-rx-to="bts1/mission3">
+                  <span class="rx-card__media"><img src="assets/img/Mission3.jpg" alt="" width="1491" height="1055" loading="lazy" /></span>
+                  <span class="rx-card__body">
+                    <span class="rx-card__label">Mission 3 · Soccer78</span>
+                    <span class="rx-card__title">Sécurisation & services réseau</span>
+                    <span class="rx-card__date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 19 Mars. – 16 Avr. 2026</span>
+                  </span>
+                </button>
               </div>
             </div>
-            <div class="portfolio-mission__grid">
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
-                <p>Second serveur de la DMZ, qui héberge l'<strong>application de gestion des frais</strong> de GSB.</p>
-                <ol class="steps">
-                  <li>RAID 1 logiciel</li>
-                  <li>LAMP et base « frais »</li>
-                  <li>Dépôt par FTP</li>
-                  <li>Mise en ligne</li>
-                  <li>Supervision Zabbix</li>
-                </ol>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
-                <ul class="portfolio-chips">
-                  <li>Héberger l'application de gestion des frais</li>
-                  <li>Installer le système en RAID 1 logiciel</li>
-                  <li>Superviser les serveurs de la DMZ</li>
-                </ul>
-              </section>
-              <section class="portfolio-card portfolio-card--highlight">
-                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
-                <ul class="portfolio-done">
-                  <li>Serveur d'application dans la DMZ (192.168.39.11), système installé en RAID 1 logiciel</li>
-                  <li>LAMP, phpMyAdmin, base de données « frais »</li>
-                  <li>Dépôt de l'application par FTP (vsftpd, compte dédié)</li>
-                  <li>Application de gestion des frais accessible sur frais.gsb2.intra</li>
-                  <li>Ajout des serveurs de la DMZ dans la supervision Zabbix (agents)</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
-                <div class="portfolio-tech">
-                  <span>Debian</span><span>RAID 1</span><span>Apache</span><span>MariaDB</span><span>PHP</span><span>phpMyAdmin</span><span>vsftpd</span><span>Zabbix</span>
-                </div>
-              </section>
-            </div>
-            <div class="portfolio-mission__docs">
-              <a href="assets/docs/cr-gsb-mission2.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
-            </div>
-          </article>
 
-          <!-- Mission 3 · GSB -->
-          <article class="portfolio-mission" data-mission-panel="3" hidden>
-            <div class="portfolio-mission__hero">
-              <div class="portfolio-mission__intro">
-                <span class="portfolio-mission__label">Mission 3 · GSB</span>
-                <h3 class="portfolio-mission__title">Migration vers Windows Server</h3>
-                <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Nov. – déc. 2026</p>
+            <!-- Niveau 2 : Atelier BTS 2 -->
+            <div class="rx__view rx-level2 rx-level2--context" data-rx-view="bts2" data-rx-crumb="Atelier BTS 2" hidden>
+              <div class="rx__head">
+                <h3 class="rx__title" tabindex="-1">Atelier professionnel — BTS 2<sup>e</sup> année (GSB)</h3>
+                <p class="rx__meta">2026-2027 · contexte GSB · 3 missions</p>
+              </div>
+              <div class="rx-context">
+                <p class="rx-context__label">Contexte commun aux trois missions</p>
+                <div class="rx-context__item">
+                  <h4 class="rx-context__title"><i class="uil uil-building" aria-hidden="true"></i> Contexte</h4>
+                  <p>Le laboratoire pharmaceutique <strong>Galaxy Swiss Bourdin (GSB)</strong>, né d'une fusion, veut moderniser le suivi de ses <strong>480 visiteurs médicaux</strong>, notamment avec une application web de gestion des frais.</p>
+                </div>
+                <div class="rx-context__item">
+                  <h4 class="rx-context__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectif général</h4>
+                  <p>Mettre en place l'infrastructure complète de l'entreprise sur <strong>Proxmox</strong>, avec un pare-feu <strong>pfSense</strong> qui sépare le LAN (VLAN 37), les postes nomades (VLAN 38) et une DMZ. Domaine : <strong>gsb2.intra</strong>.</p>
+                </div>
+                <div class="rx-context__item">
+                  <h4 class="rx-context__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                  <p>Groupe de <strong>3</strong>, chacun sur une partie :</p>
+                  <ul class="steps steps--tags">
+                    <li>Pare-feu et réseau</li>
+                    <li>Windows Server et Active Directory</li>
+                    <li><strong>Ma partie</strong> : Proxmox, DMZ, serveurs Debian et switch</li>
+                  </ul>
+                </div>
+                <a href="assets/docs/gsb-presentation-domaine.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Présentation du contexte GSB <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
+              </div>
+              <div class="rx-items">
+                <button type="button" class="rx-card" data-rx-to="bts2/mission1">
+                  <span class="rx-card__media"><img src="assets/img/gsb-mission1.webp" alt="" width="1536" height="1024" loading="lazy" /></span>
+                  <span class="rx-card__body">
+                    <span class="rx-card__label">Mission 1 · GSB</span>
+                    <span class="rx-card__title">DMZ, serveur web et switch</span>
+                    <span class="rx-card__date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 3 sept. – 17 sept. 2026</span>
+                  </span>
+                </button>
+                <button type="button" class="rx-card" data-rx-to="bts2/mission2">
+                  <span class="rx-card__media"><img src="assets/img/gsb-mission2.webp" alt="" width="1536" height="1024" loading="lazy" /></span>
+                  <span class="rx-card__body">
+                    <span class="rx-card__label">Mission 2 · GSB</span>
+                    <span class="rx-card__title">Serveur d'application en RAID 1</span>
+                    <span class="rx-card__date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Oct. – nov. 2026</span>
+                  </span>
+                </button>
+                <button type="button" class="rx-card" data-rx-to="bts2/mission3">
+                  <span class="rx-card__media"><img src="assets/img/gsb-mission3.webp" alt="" width="1536" height="1024" loading="lazy" /></span>
+                  <span class="rx-card__body">
+                    <span class="rx-card__label">Mission 3 · GSB</span>
+                    <span class="rx-card__title">Migration vers Windows Server</span>
+                    <span class="rx-card__date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Nov. – déc. 2026</span>
+                  </span>
+                </button>
               </div>
             </div>
-            <div class="portfolio-mission__grid">
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
-                <p>Migration de l'application de gestion des frais vers <strong>Windows Server 2022</strong>.</p>
-                <ol class="steps">
-                  <li>Migration du code</li>
-                  <li>Migration de la base de données</li>
-                  <li>Arrêt de l'ancien serveur Linux</li>
-                </ol>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
-                <ul class="portfolio-chips">
-                  <li>Migrer l'application de gestion des frais vers Windows Server 2022</li>
-                  <li>Remplacer l'ancien serveur Linux</li>
-                </ul>
-              </section>
-              <section class="portfolio-card portfolio-card--highlight">
-                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
-                <ul class="portfolio-done">
-                  <li>Migration de l'application (code et base de données) vers Windows Server 2022 (IIS, MariaDB)</li>
-                  <li>Arrêt de l'ancien serveur Linux</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
-                <div class="portfolio-tech">
-                  <span>Windows Server 2022</span><span>IIS</span><span>MariaDB</span><span>PHP</span>
-                </div>
-              </section>
-            </div>
-            <div class="portfolio-mission__docs">
-              <button type="button" class="button button--flex button--small portfolio__button button--disabled" disabled>Document à venir <i class="uil uil-clock button__icon" aria-hidden="true"></i></button>
-            </div>
-          </article>
 
-        </div><!-- /.portfolio-hub -->
-
-        <div class="portfolio-group container" id="realisations-tp">
-          <span class="portfolio-group__num">03</span>
-          <h3 class="portfolio-group__title">TP et projets en formation</h3>
-          <p class="portfolio-group__meta">2 TP de 2<sup>e</sup> année et 1 projet de formation</p>
-        </div>
-        <div class="portfolio-hub container reveal">
-          <nav class="portfolio-hub__tabs" aria-label="Choisir un TP ou un projet">
-            <button type="button" class="portfolio-hub__tab portfolio-hub__tab--active" data-mission="1" aria-selected="true">TP Zabbix</button>
-            <button type="button" class="portfolio-hub__tab" data-mission="2" aria-selected="false">TP Man-in-the-Middle</button>
-            <button type="button" class="portfolio-hub__tab" data-mission="3" aria-selected="false">OPTI'MISTES</button>
-          </nav>
-
-          <!-- TP · Supervision -->
-          <article class="portfolio-mission portfolio-mission--active" data-mission-panel="1">
-            <div class="portfolio-mission__hero">
-              <div class="portfolio-mission__intro">
-                <span class="portfolio-mission__label">TP · Supervision</span>
-                <h3 class="portfolio-mission__title">Supervision Zabbix</h3>
-                <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Septembre 2026</p>
+            <!-- Niveau 2 : TP et projets -->
+            <div class="rx__view rx-level2" data-rx-view="tp" data-rx-crumb="TP et projets" hidden>
+              <div class="rx__head">
+                <h3 class="rx__title" tabindex="-1">TP et projets en formation</h3>
+                <p class="rx__meta">2 TP de 2<sup>e</sup> année et 1 projet de formation</p>
+              </div>
+              <div class="rx-items">
+                <button type="button" class="rx-card" data-rx-to="tp/zabbix">
+                  <span class="rx-card__media"><img src="assets/img/tp-zabbix.webp" alt="" width="1024" height="536" loading="lazy" /></span>
+                  <span class="rx-card__body">
+                    <span class="rx-card__label">TP · Supervision</span>
+                    <span class="rx-card__title">Supervision Zabbix</span>
+                    <span class="rx-card__date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Septembre 2026</span>
+                  </span>
+                </button>
+                <button type="button" class="rx-card" data-rx-to="tp/mitm">
+                  <span class="rx-card__media"><img src="assets/img/tp-mitm.webp" alt="" width="1600" height="900" loading="lazy" /></span>
+                  <span class="rx-card__body">
+                    <span class="rx-card__label">TP · Cybersécurité</span>
+                    <span class="rx-card__title">Attaque Man-in-the-Middle</span>
+                    <span class="rx-card__date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Décembre 2026</span>
+                  </span>
+                </button>
+                <button type="button" class="rx-card" data-rx-to="tp/optimistes">
+                  <span class="rx-card__media"><img src="assets/img/optimistes.png" alt="" width="1600" height="1000" loading="lazy" /></span>
+                  <span class="rx-card__body">
+                    <span class="rx-card__label">Projet de formation · OPTI'MISTES</span>
+                    <span class="rx-card__title">Étude d'infrastructure réseau</span>
+                    <span class="rx-card__date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 2026</span>
+                  </span>
+                </button>
               </div>
             </div>
-            <div class="portfolio-mission__grid">
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
-                <p>Supervision d'un réseau complet : <strong>pfSense, Windows Server, poste client et switch</strong>.</p>
-                <p>Lien direct avec mon <strong>stage</strong>, où je faisais aussi de la supervision SNMP.</p>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
-                <ul class="portfolio-chips">
-                  <li>Superviser un réseau complet (pfSense, Windows Server, poste client, switch)</li>
-                </ul>
-              </section>
-              <section class="portfolio-card portfolio-card--highlight">
-                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
-                <ul class="portfolio-done">
-                  <li>Serveur Zabbix sur Debian</li>
-                  <li>Supervision par agent et par SNMP</li>
-                  <li>Alertes par mail</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
-                <div class="portfolio-tech">
-                  <span>Zabbix</span><span>Debian</span><span>SNMP</span><span>pfSense</span><span>Windows Server</span>
-                </div>
-              </section>
-            </div>
-            <div class="portfolio-mission__docs">
-              <a href="assets/docs/cr-tp-zabbix.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
-            </div>
-          </article>
 
-          <!-- TP · Cybersécurité -->
-          <article class="portfolio-mission" data-mission-panel="2" hidden>
-            <div class="portfolio-mission__hero">
-              <div class="portfolio-mission__intro">
-                <span class="portfolio-mission__label">TP · Cybersécurité</span>
-                <h3 class="portfolio-mission__title">Attaque Man-in-the-Middle</h3>
-                <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Décembre 2026</p>
+            <!-- Niveau 3 : Atelier BTS 1 › Mission 1 -->
+            <article class="rx__view rx-detail" data-rx-view="bts1/mission1" data-rx-crumb="Mission 1" hidden>
+              <div class="rx-detail__aside">
+                <div class="rx-detail__media"><img src="assets/img/Mission1.png" alt="Projet Soccer78 — Mission 1 : installation du système d'information" width="686" height="386" loading="lazy" /></div>
+                <div class="rx-detail__head">
+                  <span class="portfolio-mission__label">Mission 1 · Soccer78</span>
+                  <h3 class="rx-detail__title" tabindex="-1">Installation du système d'information</h3>
+                  <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 15 jan. – 29 jan. 2026</p>
+                </div>
+                <div class="portfolio-mission__docs">
+                  <a href="assets/docs/ex-Mission1.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Énoncé <i class="uil uil-file-alt button__icon" aria-hidden="true"></i></a>
+                  <a href="assets/docs/cr-Mission1.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
+                </div>
               </div>
-            </div>
-            <div class="portfolio-mission__grid">
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
-                <p>Réseau <strong>VMware isolé</strong> avec 3 machines virtuelles :</p>
-                <ul class="steps steps--tags">
-                  <li>Client Windows</li>
-                  <li>Attaquant Kali Linux</li>
-                  <li>Serveur web Debian</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
-                <ul class="portfolio-chips">
-                  <li>Montrer comment un attaquant du même réseau local intercepte les échanges en empoisonnant les tables ARP</li>
-                  <li>Comparer HTTP et HTTPS face à cette attaque</li>
-                </ul>
-              </section>
-              <section class="portfolio-card portfolio-card--highlight">
-                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
-                <ul class="portfolio-done">
-                  <li>Observation d'ARP avec Wireshark</li>
-                  <li>ARP spoofing avec ettercap</li>
-                  <li>Interception d'identifiants en HTTP</li>
-                  <li>Vérification que HTTPS/TLS les protège</li>
-                  <li>Mesures de protection : DAI, DHCP Snooping, Port Security, VLAN</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
-                <div class="portfolio-tech">
-                  <span>VMware</span><span>Kali Linux</span><span>ettercap</span><span>Wireshark</span><span>Apache</span><span>TLS</span>
-                </div>
-              </section>
-            </div>
-            <div class="portfolio-mission__docs">
-              <a href="assets/docs/cr-tp-mitm.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
-            </div>
-          </article>
+              <div class="portfolio-mission__grid">
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                  <p>Projet PPE2 réalisé en <strong>équipe</strong>, dans un environnement de test sous <strong>VMware</strong>.</p>
+                  <ol class="steps">
+                    <li>Installation du serveur</li>
+                    <li>Réseau et DHCP</li>
+                    <li>Ajout des clients</li>
+                    <li>RustDesk pour la prise en main à distance</li>
+                  </ol>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                  <ul class="portfolio-chips">
+                    <li>Mettre en place un environnement Linux</li>
+                    <li>Assurer la communication réseau</li>
+                    <li>Permettre la prise en main à distance</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card portfolio-card--highlight">
+                  <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                  <ul class="portfolio-done">
+                    <li>Installation d'une VM Ubuntu</li>
+                    <li>Configuration réseau en DHCP</li>
+                    <li>Installation et configuration de RustDesk</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                  <div class="portfolio-tech">
+                    <span>Windows Server</span><span>Ubuntu</span><span>VMware</span><span>DHCP</span><span>RustDesk</span>
+                  </div>
+                </section>
+              </div>
+            </article>
 
-          <!-- OPTI'MISTES -->
-          <article class="portfolio-mission" data-mission-panel="3" hidden>
-            <div class="illus illus--left illus--md mission-illus">
-              <div class="portfolio-mission__hero">
-                <div class="portfolio-mission__intro">
-                  <img src="assets/img/optimistes.png" alt="OPTI'MISTES — étude d'infrastructure réseau pour un bâtiment de quatre niveaux" class="portfolio__img" loading="lazy" />
+            <!-- Niveau 3 : Atelier BTS 1 › Mission 2 -->
+            <article class="rx__view rx-detail" data-rx-view="bts1/mission2" data-rx-crumb="Mission 2" hidden>
+              <div class="rx-detail__aside">
+                <div class="rx-detail__media"><img src="assets/img/Mission2.png" alt="Projet Soccer78 — Mission 2 : évolution réseau, Active Directory et impression" width="1571" height="1001" loading="lazy" /></div>
+                <div class="rx-detail__head">
+                  <span class="portfolio-mission__label">Mission 2 · Soccer78</span>
+                  <h3 class="rx-detail__title" tabindex="-1">Évolution réseau, AD & impression</h3>
+                  <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 05 Fév. – 12 Mars. 2026</p>
+                </div>
+                <div class="portfolio-mission__docs">
+                  <a href="assets/docs/ex-Mission2.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Énoncé <i class="uil uil-file-alt button__icon" aria-hidden="true"></i></a>
+                  <a href="assets/docs/cr-Mission2.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
+                </div>
+              </div>
+              <div class="portfolio-mission__grid">
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                  <p>Suite du projet : des <strong>tests</strong> et l'intégration des <strong>équipements réseau</strong>.</p>
+                  <ol class="steps">
+                    <li>Configuration du switch Aruba</li>
+                    <li>Accès sécurisé en SSH</li>
+                    <li>Sauvegarde des configurations</li>
+                  </ol>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                  <ul class="portfolio-chips">
+                    <li>Administrer un switch réseau</li>
+                    <li>Sécuriser l'accès distant</li>
+                    <li>Sauvegarder la configuration du switch</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card portfolio-card--highlight">
+                  <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                  <ul class="portfolio-done">
+                    <li>Réinitialisation du switch Aruba</li>
+                    <li>Activation des ports réseau</li>
+                    <li>Sauvegarde de configuration via TFTP</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                  <div class="portfolio-tech">
+                    <span>Switch Aruba 2530-8G</span><span>TFTP / TFTPD64</span><span>PuTTY</span><span>SSH</span>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <!-- Niveau 3 : Atelier BTS 1 › Mission 3 -->
+            <article class="rx__view rx-detail" data-rx-view="bts1/mission3" data-rx-crumb="Mission 3" hidden>
+              <div class="rx-detail__aside">
+                <div class="rx-detail__media"><img src="assets/img/Mission3.jpg" alt="Projet Soccer78 — Mission 3 : sécurisation et services réseau" width="1491" height="1055" loading="lazy" /></div>
+                <div class="rx-detail__head">
+                  <span class="portfolio-mission__label">Mission 3 · Soccer78</span>
+                  <h3 class="rx-detail__title" tabindex="-1">Sécurisation & services réseau</h3>
+                  <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 19 Mars. – 16 Avr. 2026</p>
+                </div>
+                <div class="portfolio-mission__docs">
+                  <a href="assets/docs/ex-Mission3.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Énoncé <i class="uil uil-file-alt button__icon" aria-hidden="true"></i></a>
+                  <a href="assets/docs/cr-Mission3.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
+                </div>
+              </div>
+              <div class="portfolio-mission__grid">
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                  <p>Phase de <strong>finalisation et d'administration</strong> de l'infrastructure.</p>
+                  <ol class="steps">
+                    <li>Déploiement de GLPI</li>
+                    <li>Liaison avec l'Active Directory</li>
+                    <li>Serveur NTP</li>
+                    <li>Amélioration des services réseau</li>
+                  </ol>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                  <ul class="portfolio-chips">
+                    <li>Déployer une solution de ticketing</li>
+                    <li>Authentifier les utilisateurs du domaine</li>
+                    <li>Synchroniser l'heure du réseau</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card portfolio-card--highlight">
+                  <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                  <ul class="portfolio-done">
+                    <li>Installation de GLPI</li>
+                    <li>Liaison LDAP avec Active Directory</li>
+                    <li>Mise en place d'un serveur NTP avec Chrony</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                  <div class="portfolio-tech">
+                    <span>Debian 13</span><span>GLPI</span><span>Chrony</span><span>Active Directory</span>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <!-- Niveau 3 : Atelier BTS 2 › Mission 1 -->
+            <article class="rx__view rx-detail" data-rx-view="bts2/mission1" data-rx-crumb="Mission 1" hidden>
+              <div class="rx-detail__aside">
+                <div class="rx-detail__media"><img src="assets/img/gsb-mission1.webp" alt="GSB — Mission 1 : serveur web Debian dans la DMZ, derrière le pare-feu et le switch" width="1536" height="1024" loading="lazy" /></div>
+                <div class="rx-detail__head">
+                  <span class="portfolio-mission__label">Mission 1 · GSB</span>
+                  <h3 class="rx-detail__title" tabindex="-1">DMZ, serveur web et switch</h3>
+                  <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 3 sept. – 17 sept. 2026</p>
+                </div>
+                <div class="portfolio-mission__docs">
+                  <a href="assets/docs/cr-gsb-mission1.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
+                </div>
+              </div>
+              <div class="portfolio-mission__grid">
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                  <p>Ma partie de l'infrastructure : <strong>Proxmox, DMZ, serveurs Debian et switch</strong>. Règles de pare-feu de la DMZ réalisées <strong>avec un coéquipier</strong>.</p>
+                  <ol class="steps">
+                    <li>Réseau DMZ sur Proxmox</li>
+                    <li>Serveur web LAMP</li>
+                    <li>Règles pfSense</li>
+                    <li>VLAN du switch</li>
+                    <li>Sauvegarde TFTP</li>
+                  </ol>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                  <ul class="portfolio-chips">
+                    <li>Créer une DMZ séparée du LAN</li>
+                    <li>Héberger le serveur web dans la DMZ</li>
+                    <li>Segmenter le réseau en VLAN sur le switch</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card portfolio-card--highlight">
+                  <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                  <ul class="portfolio-done">
+                    <li>Création du réseau DMZ sur Proxmox (bridge vmbr3)</li>
+                    <li>Serveur web Debian 13 + LAMP dans la DMZ (192.168.39.10)</li>
+                    <li>Règles de pare-feu de la DMZ sur pfSense, avec un coéquipier</li>
+                    <li>VLAN du switch HP 2530-24G (ports untagged 37/38, lien tagged 37/38/100)</li>
+                    <li>Sauvegarde de la configuration du switch par TFTP vers le Windows Server</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                  <div class="portfolio-tech">
+                    <span>Proxmox VE</span><span>Debian 13</span><span>Apache</span><span>MariaDB</span><span>PHP</span><span>pfSense</span><span>Switch HP 2530-24G</span><span>Tftpd32</span>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <!-- Niveau 3 : Atelier BTS 2 › Mission 2 -->
+            <article class="rx__view rx-detail" data-rx-view="bts2/mission2" data-rx-crumb="Mission 2" hidden>
+              <div class="rx-detail__aside">
+                <div class="rx-detail__media"><img src="assets/img/gsb-mission2.webp" alt="GSB — Mission 2 : serveur d'application Debian dans la DMZ" width="1536" height="1024" loading="lazy" /></div>
+                <div class="rx-detail__head">
+                  <span class="portfolio-mission__label">Mission 2 · GSB</span>
+                  <h3 class="rx-detail__title" tabindex="-1">Serveur d'application en RAID 1</h3>
+                  <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Oct. – nov. 2026</p>
+                </div>
+                <div class="portfolio-mission__docs">
+                  <a href="assets/docs/cr-gsb-mission2.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
+                </div>
+              </div>
+              <div class="portfolio-mission__grid">
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                  <p>Second serveur de la DMZ, qui héberge l'<strong>application de gestion des frais</strong> de GSB.</p>
+                  <ol class="steps">
+                    <li>RAID 1 logiciel</li>
+                    <li>LAMP et base « frais »</li>
+                    <li>Dépôt par FTP</li>
+                    <li>Mise en ligne</li>
+                    <li>Supervision Zabbix</li>
+                  </ol>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                  <ul class="portfolio-chips">
+                    <li>Héberger l'application de gestion des frais</li>
+                    <li>Installer le système en RAID 1 logiciel</li>
+                    <li>Superviser les serveurs de la DMZ</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card portfolio-card--highlight">
+                  <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                  <ul class="portfolio-done">
+                    <li>Serveur d'application dans la DMZ (192.168.39.11), système installé en RAID 1 logiciel</li>
+                    <li>LAMP, phpMyAdmin, base de données « frais »</li>
+                    <li>Dépôt de l'application par FTP (vsftpd, compte dédié)</li>
+                    <li>Application de gestion des frais accessible sur frais.gsb2.intra</li>
+                    <li>Ajout des serveurs de la DMZ dans la supervision Zabbix (agents)</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                  <div class="portfolio-tech">
+                    <span>Debian</span><span>RAID 1</span><span>Apache</span><span>MariaDB</span><span>PHP</span><span>phpMyAdmin</span><span>vsftpd</span><span>Zabbix</span>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <!-- Niveau 3 : Atelier BTS 2 › Mission 3 -->
+            <article class="rx__view rx-detail" data-rx-view="bts2/mission3" data-rx-crumb="Mission 3" hidden>
+              <div class="rx-detail__aside">
+                <div class="rx-detail__media"><img src="assets/img/gsb-mission3.webp" alt="GSB — Mission 3 : serveur web Windows dans le LAN de GSB" width="1536" height="1024" loading="lazy" /></div>
+                <div class="rx-detail__head">
+                  <span class="portfolio-mission__label">Mission 3 · GSB</span>
+                  <h3 class="rx-detail__title" tabindex="-1">Migration vers Windows Server</h3>
+                  <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Nov. – déc. 2026</p>
+                </div>
+                <div class="portfolio-mission__docs">
+                  <button type="button" class="button button--flex button--small portfolio__button button--disabled" disabled>Document à venir <i class="uil uil-clock button__icon" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <div class="portfolio-mission__grid">
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                  <p>Migration de l'application de gestion des frais vers <strong>Windows Server 2022</strong>.</p>
+                  <ol class="steps">
+                    <li>Migration du code</li>
+                    <li>Migration de la base de données</li>
+                    <li>Arrêt de l'ancien serveur Linux</li>
+                  </ol>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                  <ul class="portfolio-chips">
+                    <li>Migrer l'application de gestion des frais vers Windows Server 2022</li>
+                    <li>Remplacer l'ancien serveur Linux</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card portfolio-card--highlight">
+                  <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                  <ul class="portfolio-done">
+                    <li>Migration de l'application (code et base de données) vers Windows Server 2022 (IIS, MariaDB)</li>
+                    <li>Arrêt de l'ancien serveur Linux</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                  <div class="portfolio-tech">
+                    <span>Windows Server 2022</span><span>IIS</span><span>MariaDB</span><span>PHP</span>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <!-- Niveau 3 : TP et projets › TP Zabbix -->
+            <article class="rx__view rx-detail" data-rx-view="tp/zabbix" data-rx-crumb="TP Zabbix" hidden>
+              <div class="rx-detail__aside">
+                <div class="rx-detail__media"><img src="assets/img/tp-zabbix.webp" alt="TP Zabbix — agents passifs et actifs reliés au serveur Zabbix" width="1024" height="536" loading="lazy" /></div>
+                <div class="rx-detail__head">
+                  <span class="portfolio-mission__label">TP · Supervision</span>
+                  <h3 class="rx-detail__title" tabindex="-1">Supervision Zabbix</h3>
+                  <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Septembre 2026</p>
+                </div>
+                <div class="portfolio-mission__docs">
+                  <a href="assets/docs/cr-tp-zabbix.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
+                </div>
+              </div>
+              <div class="portfolio-mission__grid">
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                  <p>Supervision d'un réseau complet : <strong>pfSense, Windows Server, poste client et switch</strong>.</p>
+                  <p>Lien direct avec mon <strong>stage</strong>, où je faisais aussi de la supervision SNMP.</p>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                  <ul class="portfolio-chips">
+                    <li>Superviser un réseau complet (pfSense, Windows Server, poste client, switch)</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card portfolio-card--highlight">
+                  <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                  <ul class="portfolio-done">
+                    <li>Serveur Zabbix sur Debian</li>
+                    <li>Supervision par agent et par SNMP</li>
+                    <li>Alertes par mail</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                  <div class="portfolio-tech">
+                    <span>Zabbix</span><span>Debian</span><span>SNMP</span><span>pfSense</span><span>Windows Server</span>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <!-- Niveau 3 : TP et projets › TP Man-in-the-Middle -->
+            <article class="rx__view rx-detail" data-rx-view="tp/mitm" data-rx-crumb="TP Man-in-the-Middle" hidden>
+              <div class="rx-detail__aside">
+                <div class="rx-detail__media"><img src="assets/img/tp-mitm.webp" alt="TP Man-in-the-Middle — l'attaquant Kali Linux s'intercale entre le client et le serveur" width="1600" height="900" loading="lazy" /></div>
+                <div class="rx-detail__head">
+                  <span class="portfolio-mission__label">TP · Cybersécurité</span>
+                  <h3 class="rx-detail__title" tabindex="-1">Attaque Man-in-the-Middle</h3>
+                  <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> Décembre 2026</p>
+                </div>
+                <div class="portfolio-mission__docs">
+                  <a href="assets/docs/cr-tp-mitm.pdf" class="button button--flex button--small portfolio__button" target="_blank" rel="noopener noreferrer">Compte rendu <i class="uil uil-file button__icon" aria-hidden="true"></i></a>
+                </div>
+              </div>
+              <div class="portfolio-mission__grid">
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                  <p>Réseau <strong>VMware isolé</strong> avec 3 machines virtuelles :</p>
+                  <ul class="steps steps--tags">
+                    <li>Client Windows</li>
+                    <li>Attaquant Kali Linux</li>
+                    <li>Serveur web Debian</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                  <ul class="portfolio-chips">
+                    <li>Montrer comment un attaquant du même réseau local intercepte les échanges en empoisonnant les tables ARP</li>
+                    <li>Comparer HTTP et HTTPS face à cette attaque</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card portfolio-card--highlight">
+                  <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                  <ul class="portfolio-done">
+                    <li>Observation d'ARP avec Wireshark</li>
+                    <li>ARP spoofing avec ettercap</li>
+                    <li>Interception d'identifiants en HTTP</li>
+                    <li>Vérification que HTTPS/TLS les protège</li>
+                    <li>Mesures de protection : DAI, DHCP Snooping, Port Security, VLAN</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                  <div class="portfolio-tech">
+                    <span>VMware</span><span>Kali Linux</span><span>ettercap</span><span>Wireshark</span><span>Apache</span><span>TLS</span>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <!-- Niveau 3 : TP et projets › OPTI'MISTES -->
+            <article class="rx__view rx-detail" data-rx-view="tp/optimistes" data-rx-crumb="OPTI'MISTES" hidden>
+              <div class="rx-detail__aside">
+                <div class="rx-detail__media"><img src="assets/img/optimistes.png" alt="OPTI'MISTES — étude d'infrastructure réseau pour un bâtiment de quatre niveaux" width="1600" height="1000" loading="lazy" /></div>
+                <div class="rx-detail__head">
                   <span class="portfolio-mission__label">Projet de formation · OPTI'MISTES</span>
-                  <h3 class="portfolio-mission__title">Étude d'infrastructure réseau</h3>
+                  <h3 class="rx-detail__title" tabindex="-1">Étude d'infrastructure réseau</h3>
                   <p class="portfolio-mission__period"><i class="uil uil-calendar-alt" aria-hidden="true"></i> 2026</p>
                   <div class="portfolio-mission__status">
                     <span class="portfolio-status"><i class="uil uil-graduation-cap" aria-hidden="true"></i> Projet de formation</span>
                   </div>
                 </div>
+                <figure class="domain-figure domain-figure--left">
+                  <figcaption class="domain-figure__label">Aperçu topologie réseau</figcaption>
+                  <article class="domain-card" data-domain="network">
+                    <header class="domain-card__head">
+                      <span class="domain-card__label">Réseau</span>
+                      <h3 class="domain-card__title">Segmentation, VLAN et commutation</h3>
+                    </header>
+                    <div class="domain-card__visual" aria-hidden="true">
+                      <svg class="topo" viewBox="0 0 320 208">
+                        <g class="topo__grid">
+                          <line x1="56" y1="44" x2="264" y2="44" /><line x1="56" y1="104" x2="264" y2="104" /><line x1="56" y1="164" x2="264" y2="164" />
+                          <line x1="56" y1="44" x2="56" y2="164" /><line x1="160" y1="44" x2="160" y2="164" /><line x1="264" y1="44" x2="264" y2="164" />
+                        </g>
+                        <line class="topo__link" x1="160" y1="104" x2="56" y2="44" />
+                        <line class="topo__link" x1="160" y1="104" x2="264" y2="44" />
+                        <line class="topo__link" x1="160" y1="104" x2="264" y2="164" />
+                        <g class="topo__nodes">
+                          <circle cx="56" cy="44" r="5" /><circle cx="160" cy="44" r="5" /><circle cx="264" cy="44" r="5" />
+                          <circle cx="56" cy="104" r="5" /><circle cx="264" cy="104" r="5" />
+                          <circle cx="56" cy="164" r="5" /><circle cx="160" cy="164" r="5" /><circle cx="264" cy="164" r="5" />
+                        </g>
+                        <circle class="topo__node-on" cx="56" cy="44" r="5" />
+                        <circle class="topo__node-on" cx="264" cy="44" r="5" />
+                        <circle class="topo__node-on" cx="264" cy="164" r="5" />
+                        <rect class="topo__core" x="142" y="94" width="36" height="20" rx="4" />
+                        <rect class="topo__core-on" x="142" y="94" width="36" height="20" rx="4" />
+                      </svg>
+                    </div>
+                  </article>
+                </figure>
               </div>
-              <figure class="domain-figure domain-figure--left">
-                <figcaption class="domain-figure__label">Aperçu topologie réseau</figcaption>
-                <article class="domain-card" data-domain="network">
-                  <header class="domain-card__head">
-                    <span class="domain-card__label">Réseau</span>
-                    <h3 class="domain-card__title">Segmentation, VLAN et commutation</h3>
-                  </header>
-                  <div class="domain-card__visual" aria-hidden="true">
-                    <svg class="topo" viewBox="0 0 320 208">
-                      <g class="topo__grid">
-                        <line x1="56" y1="44" x2="264" y2="44" /><line x1="56" y1="104" x2="264" y2="104" /><line x1="56" y1="164" x2="264" y2="164" />
-                        <line x1="56" y1="44" x2="56" y2="164" /><line x1="160" y1="44" x2="160" y2="164" /><line x1="264" y1="44" x2="264" y2="164" />
-                      </g>
-                      <line class="topo__link" x1="160" y1="104" x2="56" y2="44" />
-                      <line class="topo__link" x1="160" y1="104" x2="264" y2="44" />
-                      <line class="topo__link" x1="160" y1="104" x2="264" y2="164" />
-                      <g class="topo__nodes">
-                        <circle cx="56" cy="44" r="5" /><circle cx="160" cy="44" r="5" /><circle cx="264" cy="44" r="5" />
-                        <circle cx="56" cy="104" r="5" /><circle cx="264" cy="104" r="5" />
-                        <circle cx="56" cy="164" r="5" /><circle cx="160" cy="164" r="5" /><circle cx="264" cy="164" r="5" />
-                      </g>
-                      <circle class="topo__node-on" cx="56" cy="44" r="5" />
-                      <circle class="topo__node-on" cx="264" cy="44" r="5" />
-                      <circle class="topo__node-on" cx="264" cy="164" r="5" />
-                      <rect class="topo__core" x="142" y="94" width="36" height="20" rx="4" />
-                      <rect class="topo__core-on" x="142" y="94" width="36" height="20" rx="4" />
-                    </svg>
+              <div class="portfolio-mission__grid">
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
+                  <p>Étude réalisée en formation pour un <strong>client fictif</strong> : l'infrastructure réseau d'un <strong>bâtiment de quatre niveaux</strong>, du plan de câblage jusqu'à la segmentation.</p>
+                  <ul class="steps steps--tags">
+                    <li>Sous-sol</li>
+                    <li>Rez-de-chaussée</li>
+                    <li>1<sup>er</sup> étage</li>
+                    <li>2<sup>e</sup> étage</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
+                  <ul class="portfolio-chips">
+                    <li>Concevoir le plan de câblage</li>
+                    <li>Choisir et chiffrer les équipements</li>
+                    <li>Segmenter et adresser le réseau</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card portfolio-card--highlight">
+                  <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
+                  <ul class="portfolio-done">
+                    <li>Proposition chiffrée complète</li>
+                    <li>Architecture pensée niveau par niveau</li>
+                    <li>Phase 2 : VLAN, adressage, serveurs et téléphonie IP</li>
+                  </ul>
+                </section>
+                <section class="portfolio-card">
+                  <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
+                  <div class="portfolio-tech">
+                    <span>Cisco Catalyst</span><span>Stormshield</span><span>VLAN</span><span>Adressage IP</span>
                   </div>
-                </article>
-              </figure>
-            </div>
-            <div class="portfolio-mission__grid">
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Organisation</h4>
-                <p>Étude réalisée en formation pour un <strong>client fictif</strong> : l'infrastructure réseau d'un <strong>bâtiment de quatre niveaux</strong>, du plan de câblage jusqu'à la segmentation.</p>
-                <ul class="steps steps--tags">
-                  <li>Sous-sol</li>
-                  <li>Rez-de-chaussée</li>
-                  <li>1<sup>er</sup> étage</li>
-                  <li>2<sup>e</sup> étage</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-crosshair" aria-hidden="true"></i> Objectifs</h4>
-                <ul class="portfolio-chips">
-                  <li>Concevoir le plan de câblage</li>
-                  <li>Choisir et chiffrer les équipements</li>
-                  <li>Segmenter et adresser le réseau</li>
-                </ul>
-              </section>
-              <section class="portfolio-card portfolio-card--highlight">
-                <h4 class="portfolio-card__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Réalisations</h4>
-                <ul class="portfolio-done">
-                  <li>Proposition chiffrée complète</li>
-                  <li>Architecture pensée niveau par niveau</li>
-                  <li>Phase 2 : VLAN, adressage, serveurs et téléphonie IP</li>
-                </ul>
-              </section>
-              <section class="portfolio-card">
-                <h4 class="portfolio-card__title"><i class="uil uil-layer-group" aria-hidden="true"></i> Technologies</h4>
-                <div class="portfolio-tech">
-                  <span>Cisco Catalyst</span><span>Stormshield</span><span>VLAN</span><span>Adressage IP</span>
-                </div>
-              </section>
-            </div>
-          </article>
+                </section>
+              </div>
+            </article>
 
-        </div><!-- /.portfolio-hub -->
+          </div><!-- /.rx__stage -->
+        </div><!-- /.rx -->
 
       </section>
 
@@ -1636,23 +1739,18 @@
                   </div>
                   <div class="stage-gallery">
                     <figure class="stage-gallery__item">
-                      <img src="assets/img/stage-batiment-velizy.webp" alt="Le site Hitachi Rail de Vélizy" width="766" height="400" class="certification__img-zoom" loading="lazy" role="button" tabindex="0" aria-label="Agrandir la photo : Le site Hitachi Rail de Vélizy"
-                        data-gallery='["assets/img/stage-batiment-velizy.webp","assets/img/stage-showroom-velizy.webp","assets/img/stage-salle-lab.webp","assets/img/stage-tp-lab.webp"]' data-gallery-index="0" />
-                      <figcaption>Le site Hitachi Rail de Vélizy</figcaption>
-                    </figure>
-                    <figure class="stage-gallery__item">
                       <img src="assets/img/stage-showroom-velizy.webp" alt="Le showroom du site" width="1600" height="1294" class="certification__img-zoom" loading="lazy" role="button" tabindex="0" aria-label="Agrandir la photo : Le showroom du site"
-                        data-gallery='["assets/img/stage-batiment-velizy.webp","assets/img/stage-showroom-velizy.webp","assets/img/stage-salle-lab.webp","assets/img/stage-tp-lab.webp"]' data-gallery-index="1" />
+                        data-gallery='["assets/img/stage-showroom-velizy.webp","assets/img/stage-salle-lab.webp","assets/img/stage-tp-lab.webp"]' data-gallery-index="0" />
                       <figcaption>Le showroom du site</figcaption>
                     </figure>
                     <figure class="stage-gallery__item">
                       <img src="assets/img/stage-salle-lab.webp" alt="La salle du lab et mon poste de travail" width="1600" height="906" class="certification__img-zoom" loading="lazy" role="button" tabindex="0" aria-label="Agrandir la photo : La salle du lab et mon poste de travail"
-                        data-gallery='["assets/img/stage-batiment-velizy.webp","assets/img/stage-showroom-velizy.webp","assets/img/stage-salle-lab.webp","assets/img/stage-tp-lab.webp"]' data-gallery-index="2" />
+                        data-gallery='["assets/img/stage-showroom-velizy.webp","assets/img/stage-salle-lab.webp","assets/img/stage-tp-lab.webp"]' data-gallery-index="1" />
                       <figcaption>La salle du lab et mon poste de travail</figcaption>
                     </figure>
                     <figure class="stage-gallery__item">
                       <img src="assets/img/stage-tp-lab.webp" alt="En immersion : un TP sur un poste du lab" width="1600" height="838" class="certification__img-zoom" loading="lazy" role="button" tabindex="0" aria-label="Agrandir la photo : En immersion : un TP sur un poste du lab"
-                        data-gallery='["assets/img/stage-batiment-velizy.webp","assets/img/stage-showroom-velizy.webp","assets/img/stage-salle-lab.webp","assets/img/stage-tp-lab.webp"]' data-gallery-index="3" />
+                        data-gallery='["assets/img/stage-showroom-velizy.webp","assets/img/stage-salle-lab.webp","assets/img/stage-tp-lab.webp"]' data-gallery-index="2" />
                       <figcaption>En immersion : un TP sur un poste du lab</figcaption>
                     </figure>
                   </div>
@@ -2260,7 +2358,6 @@
     </a>
 
     <!--================== Scripts ==================-->
-    <script src="assets/ambient.js" defer></script>
     <script src="assets/velvet-haze.js" defer></script>
     <script src="assets/ptj.js" defer></script>
     <script src="assets/animations.js" defer></script>
