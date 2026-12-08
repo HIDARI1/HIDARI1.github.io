@@ -1800,15 +1800,32 @@ a.availability:hover .availability__cta::after,
 .rx-detail__media img { width: 100%; height: 100%; object-fit: cover; }
 .rx-detail__head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .rx-detail__title { font-size: clamp(1.35rem, 2.2vw, 1.65rem); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
-.rx-detail .portfolio-mission__grid { margin-bottom: 0; gap: 12px; }
-.rx-detail .portfolio-card { padding: 18px 20px; }
-.rx-detail .portfolio-card__title { margin-bottom: 10px; }
-.rx-detail .portfolio-card p { font-size: 13.5px; line-height: 1.55; }
+.rx-detail__body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+/* Période : premier élément du descriptif, avant les rubriques */
+.rx-detail__period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 7px 18px;
+  font-size: 13.5px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.rx-detail__period-label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.rx-detail__period-label i { font-weight: 400; color: var(--muted); }
+.rx-detail .portfolio-mission__grid { margin-bottom: 0; gap: 10px; }
+.rx-detail .portfolio-card { padding: 16px 18px; }
+.rx-detail .portfolio-card__title { margin-bottom: 8px; }
+.rx-detail .portfolio-card p { font-size: 13.5px; line-height: 1.5; }
 .rx-detail .portfolio-chips { gap: 6px; }
 .rx-detail .portfolio-chips li { padding: 7px 11px; font-size: 13px; line-height: 1.45; }
-.rx-detail .portfolio-done { gap: 7px; }
-.rx-detail .portfolio-done li { font-size: 13.5px; line-height: 1.45; }
-.rx-detail .steps { margin-top: 10px; }
+.rx-detail .portfolio-done { gap: 6px; }
+.rx-detail .portfolio-done li { font-size: 13.5px; line-height: 1.4; }
+.rx-detail .steps { margin-top: 8px; }
+.rx-detail .steps li { min-height: 28px; padding: 0 8px; gap: 6px; }
 /* OPTI'MISTES : aperçu de topologie compact sous l'en-tête */
 .rx-detail .domain-card { min-height: 0; border-radius: var(--radius-lg); }
 .rx-detail .domain-card__head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 14px 18px 0; }
@@ -1817,7 +1834,6 @@ a.availability:hover .availability__cta::after,
 .rx-detail .topo { max-height: 100px; }
 
 .portfolio-mission__label { font-size: 13px; color: var(--muted); }
-.portfolio-mission__period { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 
 /* Statut du projet : le point accent signale un projet en développement. */
 .portfolio-mission__status { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
@@ -1899,6 +1915,7 @@ a.availability:hover .availability__cta::after,
   .rx { height: clamp(620px, calc(100vh - 128px), 720px); }
   .rx__stage { flex: 1; min-height: 0; }
   .rx__view { height: 100%; overflow-y: auto; }
+  .rx-detail.rx__view { padding-block: 22px; }
   /* Niveaux 1 et 2 : contenu centré verticalement dans le bloc */
   .rx-level1,
   .rx-level2 { display: flex; flex-direction: column; justify-content: safe center; }
